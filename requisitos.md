@@ -103,8 +103,8 @@ Como analistas revisores de **LifeOS**, hemos auditado el análisis previo para 
 
 ### 5. Funcionalidades ambiguas
 * **Evaluación:** 
-  * La funcionalidad `└── Ordenar por prioridad` dentro de N2 es ambigua en cuanto al criterio visual (¿se ordena automáticamente de Alta a Baja o el usuario puede arrastrar y soltar?). Debe aclararse en el diseño de interfaz.
-  * El cálculo del progreso en `└── Consultar progreso del objetivo` no especifica si depende del número total de tareas o de su peso/importancia. *(Se deduce del briefing que será un porcentaje basado en tareas completadas sobre el total asociadas).*
+  * La funcionalidad `Ordenar por prioridad` dentro de N2 es ambigua en cuanto al criterio visual (¿se ordena automáticamente de Alta a Baja o el usuario puede arrastrar y soltar?). Debe aclararse en el diseño de interfaz.
+  * El cálculo del progreso en `Consultar progreso del objetivo` no especifica si depende del número total de tareas o de su peso/importancia. *(Se deduce del briefing que será un porcentaje basado en tareas completadas sobre el total asociadas).*
 
 ### 6. Información que deberíamos aclarar con el usuario/cliente
 * ¿Los objetivos tienen fecha límite obligatoria para calcular si se cumplen a tiempo, o son completamente abiertos?
