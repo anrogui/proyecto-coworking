@@ -42,7 +42,7 @@ body {
   background-color: var(--surface-main);
   border: 1px solid var(--surface-card);
   color: var(--text-primary);
-  padding: 0.65rem 0.8rem;
+  padding: 0.65rem 0.8rem;/*padding del formulario*/
   border-radius: 6px;
   outline: none;
   font-size: 0.9rem;
@@ -87,7 +87,7 @@ body {
   background-color: var(--surface-main);
   padding: 1rem;
   border-radius: 8px;
-  display: flex;
+  display: flex; 
   justify-content: space-between;
   align-items: center;
   border-left: 4px solid var(--primary-indigo);
@@ -98,7 +98,7 @@ body {
 #taskList li span {
   font-size: 0.9rem;
   color: var(--text-primary);
-  flex-grow: 1;
+  flex-grow: 1;/* Hace que el texto se expanda hasta el final de la tarea */
 }
 
 /* Botones dentro de la lista */
