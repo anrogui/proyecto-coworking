@@ -1,16 +1,60 @@
+/* Variables globales de color */
+:root {
+  --primary-indigo: #6366f1;
+  --primary-dark: #4f46e5;
+  --bg-body: #0f172a;
+  --surface-main: #1e293b;
+  --surface-card: #334155;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* Contenedor de la lista */
 #taskList {
   list-style: none;
-  padding: 0;
-}
-
-#taskList li {
   display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 8px;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
 }
 
-#taskList li.completed .task-text {
-  text-decoration: line-through;
-  color: #888;
+/* Tarjeta de cada tarea */
+#taskList li {
+  background-color: #1e293b;
+  padding: 1rem;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-left: 4px solid #6366f1;
+}
+
+/* Texto dentro de la tarea */
+#taskList li span {
+  font-size: 0.9rem;
+  color: #f8fafc;
+}
+
+/* Botón Editar dinámico */
+#taskList li button {
+  background-color: #334155;
+  color: #94a3b8;
+  border: none;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+#taskList li button:hover {
+  background-color: #6366f1;
+  color: #ffffff;
 }
