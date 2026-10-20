@@ -16,6 +16,62 @@
   font-family: system-ui, -apple-system, sans-serif;
 }
 
+body {
+  background-color: var(--bg-body);
+  color: var(--text-primary);
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+/* Ocultamos los <br> y ordenamos el formulario en vertical */
+#taskForm br {
+  display: none;
+}
+
+#taskForm {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 420px;
+  margin-top: 1rem;
+}
+
+/* Estilo para los inputs, select y fecha */
+#taskForm input,
+#taskForm select {
+  background-color: var(--surface-main);
+  border: 1px solid var(--surface-card);
+  color: var(--text-primary);
+  padding: 0.65rem 0.8rem;
+  border-radius: 6px;
+  outline: none;
+  font-size: 0.9rem;
+  color-scheme: dark; /* Hace que el selector de fecha sea oscuro*/
+  transition: border-color 0.2s ease;
+}
+
+#taskForm input:focus,
+#taskForm select:focus {
+  border-color: var(--primary-indigo);
+}
+
+/* Botón Añadir tarea */
+#submitTask {
+  background-color: var(--primary-indigo);
+  color: #ffffff;
+  border: none;
+  padding: 0.75rem;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  margin-top: 0.25rem;
+}
+
+#submitTask:hover {
+  background-color: var(--primary-dark);
+}
+
 /* Contenedor de la lista */
 #taskList {
   list-style: none;
@@ -23,29 +79,32 @@
   flex-direction: column;
   gap: 0.75rem;
   margin-top: 1.5rem;
+  max-width: 420px;
 }
 
 /* Tarjeta de cada tarea */
 #taskList li {
-  background-color: #1e293b;
+  background-color: var(--surface-main);
   padding: 1rem;
   border-radius: 8px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-left: 4px solid #6366f1;
+  border-left: 4px solid var(--primary-indigo);
+  gap: 8px;
 }
 
 /* Texto dentro de la tarea */
 #taskList li span {
   font-size: 0.9rem;
-  color: #f8fafc;
+  color: var(--text-primary);
+  flex-grow: 1;
 }
 
-/* Botón Editar dinámico */
+/* Botones dentro de la lista */
 #taskList li button {
-  background-color: #334155;
-  color: #94a3b8;
+  background-color: var(--surface-card);
+  color: var(--text-secondary);
   border: none;
   padding: 0.4rem 0.8rem;
   border-radius: 6px;
@@ -54,7 +113,12 @@
   transition: all 0.2s ease;
 }
 
-#taskList li button:hover {
-  background-color: #6366f1;
+#taskList li button:hover:not(:disabled) {
+  background-color: var(--primary-indigo);
   color: #ffffff;
+}
+
+#taskList li button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
 }
