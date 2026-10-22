@@ -21,7 +21,16 @@
         <input type="date" id="taskDuedate" /> <br />
         <button type="submit" id="submitTask">Añadir tarea</button>
       </form>
-
+      
+      <div class="filters-container">
+        <input type="text" id="searchInput" placeholder="Buscar por nombre o descripción..." />
+        <select id="filterPriority">
+          <option value="todas">Todas las prioridades</option>
+          <option value="alta">Alta</option>
+          <option value="media">Media</option>
+          <option value="baja">Baja</option>
+        </select>
+      </div>
       <ul id="taskList"></ul>
     </div>
     <script type="module" src="./src/main.js"></script>

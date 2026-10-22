@@ -135,3 +135,31 @@ body {
   opacity: 0.4;
   cursor: not-allowed;
 }
+.filters-container {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  max-width: 420px;
+}
+
+.filters-container input,
+.filters-container select {
+  background-color: var(--surface-main);
+  border: 1px solid var(--surface-card);
+  color: var(--text-primary);
+  padding: 0.65rem 0.8rem;
+  border-radius: 6px;
+  outline: none;
+  font-size: 0.9rem;
+  color-scheme: dark;
+}
+
+.filters-container input {
+  flex-grow: 1; /* Hace que la barra de búsqueda ocupe el mayor espacio posible */
+}
+
+.filters-container input:focus,
+.filters-container select:focus {
+  border-color: var(--primary-indigo);
+}

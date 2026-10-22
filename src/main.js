@@ -66,7 +66,7 @@ const createTaskNode = (tarea) => {
 
     idTareaEditando = tarea.id
     submitTaskBtn.textContent = 'Guardar cambios'
-    nameInput.focus()
+    nameInput.focus()//esto hace que el input se seleccione al editar
   })
 
   // Botón Eliminar
