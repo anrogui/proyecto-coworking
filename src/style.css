@@ -2,13 +2,15 @@
 :root {
   --primary-indigo: #6366f1;
   --primary-dark: #4f46e5;
+  --accent-emerald: #10b981;  /* Baja */ 
+  --warning-amber: #f59e0b;   /* Media */
+  --danger-red: #ef4444;      /* Alta */
   --bg-body: #0f172a;
   --surface-main: #1e293b;
   --surface-card: #334155;
   --text-primary: #f8fafc;
   --text-secondary: #94a3b8;
 }
-
 * {
   margin: 0;
   padding: 0;
@@ -90,10 +92,21 @@ body {
   display: flex; 
   justify-content: space-between;
   align-items: center;
-  border-left: 4px solid var(--primary-indigo);
+  border-left: 5px solid var(--border-color, var(--primary-indigo));
   gap: 8px;
 }
+/*Colores según prioridad de la tarea*/
+#taskList li.priority-alta {
+  --border-color: var(--danger-red);
+}
 
+#taskList li.priority-media {
+  --border-color: var(--warning-amber);
+}
+
+#taskList li.priority-baja {
+  --border-color: var(--accent-emerald);
+}
 /* Texto dentro de la tarea */
 #taskList li span {
   font-size: 0.9rem;

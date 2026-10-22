@@ -8,6 +8,7 @@ const nameInput = document.getElementById('taskInput')
 const descInput = document.getElementById('taskDescription')
 const priorityInput = document.getElementById('taskPriority')
 const dateInput = document.getElementById('taskDuedate')
+const fechaFin = dateInput.value
 
 // Cargar tareas desde localStorage al iniciar
 let tareas = JSON.parse(localStorage.getItem('tareas')) || []
@@ -17,12 +18,22 @@ let idTareaEditando = null
 const saveToLocalStorage = () => {
   localStorage.setItem('tareas', JSON.stringify(tareas))
 }
-
+//establece el min de la fecha
+const setMinDate = () => {
+  const hoy = new Date()
+  const year = hoy.getFullYear()
+  const month = String(hoy.getMonth() + 1).padStart(2, '0')//para formatear la fecha en dd/mm/aaaa(01/06/2026)
+  const day = String(hoy.getDate()).padStart(2, '0')
+  
+  // Establece el atributo 'min' del input a la fecha de hoy
+  dateInput.min = `${year}-${month}-${day}`
+}
+setMinDate()
 // Crear el nodo
 const createTaskNode = (tarea) => {
   const li = document.createElement('li')
   li.dataset.id = tarea.id
-
+  li.classList.add(`priority-${tarea.prioridad.toLowerCase()}`)
   // Checkbox completada
   const checkbox = document.createElement('input')
   checkbox.type = 'checkbox'
@@ -85,6 +96,8 @@ const createTaskNode = (tarea) => {
 const updateTaskNode = (tarea) => {
   const li = taskList.querySelector(`[data-id="${tarea.id}"]`)
   if (!li) return
+  li.className = '' // Limpia clases previas
+  li.classList.add(`priority-${tarea.prioridad}`)
 
   const infoText = li.querySelector('.task-info')
   if (infoText) {
@@ -153,4 +166,5 @@ taskForm.addEventListener('submit', (event) => {
   }
 
   taskForm.reset()
+  priorityInput.value = 'media' // Prioridad por defecto
 })
