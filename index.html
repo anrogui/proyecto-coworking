@@ -3,36 +3,145 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Proyecto Coworking </title>
+    <title>LifeOS - Tu vida Digital</title>
     <link rel="stylesheet" href="./src/style.css" />
   </head>
   <body>
-    <div id="app">
-      <h1>Mis Tareas</h1>
-
-      <form id="taskForm">
-        <input type="text" id="taskInput" placeholder="Nombre de la tarea" /> <br />
-        <input type="text" id="taskDescription" placeholder="Descripción de la tarea" /> <br />
-        <select id="taskPriority">
-          <option value="baja">Baja</option>
-          <option value="media" selected >Media</option>
-          <option value="alta">Alta</option>
-        </select><br />
-        <input type="date" id="taskDuedate" /> <br />
-        <button type="submit" id="submitTask">Añadir tarea</button>
-      </form>
+    <div id="app" class="layout">
       
-      <div class="filters-container">
-        <input type="text" id="searchInput" placeholder="Buscar por nombre o descripción..." />
-        <select id="filterPriority">
-          <option value="todas">Todas las prioridades</option>
-          <option value="alta">Alta</option>
-          <option value="media">Media</option>
-          <option value="baja">Baja</option>
-        </select>
-      </div>
-      <ul id="taskList"></ul>
+      <!-- MENÚ LATERAL -->
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <h2>LifeOS</h2>
+        </div>
+      
+        <nav class="sidebar-nav">
+          <ul id="menuList">
+            <li><a href="#view-tareas" class="nav-item active">Tareas</a></li>
+            <li><a href="#view-gastos" class="nav-item">Gastos</a></li>
+          </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="user-profile">
+            <div class="avatar">U</div>
+            <div class="user-info">
+              <span class="name">Usuario</span>
+              <span class="role">Configuración</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- ÁREA PRINCIPAL -->
+      <main class="main-content">
+        
+        <!-- VISTA 1: GESTIÓN DE TAREAS -->
+        <section id="view-tareas" class="view-section" style="display: block;">
+          <header class="view-header">
+            <h2>Gestión de Tareas</h2>
+            <button class="btn-header" id="btnHeaderTarea">+ Nueva Tarea</button>
+          </header>
+
+          <div class="view-content">
+            <div class="tasks-layout">
+              
+              <!-- Columna izquierda: Tareas pendientes, formulario y filtros -->
+              <div class="tasks-main-col">
+                <div class="tasks-card-container">
+                  <div class="tasks-card-header">
+                    <h3>LISTA DE TAREAS PENDIENTES</h3>
+                    <div class="tasks-badges">
+                      <span class="badge active">TODAS</span>
+                      <span class="badge">URGENTES</span>
+                    </div>
+                  </div>
+
+                  <!-- Formulario de nueva tarea -->
+                  <form id="taskForm">
+                    <input type="text" id="taskInput" placeholder="Nombre de la tarea" />
+                    <input type="text" id="taskDescription" placeholder="Descripción de la tarea" />
+                    <select id="taskPriority">
+                      <option value="baja">Baja</option>
+                      <option value="media" selected>Media</option>
+                      <option value="alta">Alta</option>
+                    </select>
+                    <input type="date" id="taskDuedate" />
+                    <button type="submit" id="submitTask">Añadir tarea</button>
+                  </form>
+
+                  <!-- Filtros de búsqueda -->
+                  <div class="filters-container">
+                    <input type="text" id="searchInput" placeholder="Buscar por nombre o descripción..." />
+                    <select id="filterPriority">
+                      <option value="todas">Todas las prioridades</option>
+                      <option value="alta">Alta</option>
+                      <option value="media">Media</option>
+                      <option value="baja">Baja</option>
+                    </select>
+                  </div>
+
+                  <!-- Lista donde se pintan las tareas -->
+                  <ul id="taskList"></ul>
+                </div>
+              </div>
+
+              <!-- Columna derecha: Widgets (Categorías vacías y Progreso) -->
+              <div class="tasks-side-col">
+                <div class="side-widget">
+                  <h3>CATEGORÍAS</h3>
+                  <div id="categoriasList">
+                    <!-- Contenedor vacío preparado para el futuro -->
+                  </div>
+                </div>
+
+                <div class="side-widget">
+                  <h3>PROGRESO SEMANAL</h3>
+                  <div class="progress-percentage">75%</div>
+                  <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" style="width: 75%;"></div>
+                  </div>
+                  <p class="progress-text">12 de 16 tareas completadas</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+        <!-- VISTA 2: CONTROL DE GASTOS -->
+        <section id="view-gastos" class="view-section" style="display: none;">
+          <header class="view-header">
+            <h2>Control de Gastos Diarios</h2>
+            <button class="btn-header" id="btnHeaderGasto">+ Nuevo Gasto</button>
+          </header>
+          
+          <div class="view-content">
+            <div class="gastos-layout">
+              
+              <!-- Columna izquierda: Historial -->
+              <div class="gastos-historial">
+                <h3>Historial Reciente</h3>
+                <ul id="gastosList"></ul>
+              </div>
+              
+              <!-- Columna derecha: Registro de nuevos gastos -->
+              <div class="gastos-registro">
+                <h3>Nuevo Registro</h3>
+                <form id="gastosForm">
+                  <input type="text" id="gastoConcepto" placeholder="Concepto (ej. Libro)" />
+                  <input type="number" id="gastoCantidad" placeholder="Cantidad (€)" step="0.01" />
+                  <button type="submit" id="submitGasto">Guardar Gasto</button>
+                </form>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+      </main>
     </div>
+    
     <script type="module" src="./src/main.js"></script>
   </body>
 </html>

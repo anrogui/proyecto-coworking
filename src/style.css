@@ -1,16 +1,18 @@
-/* Variables globales de color */
+/* variables globales con los colores del diseño */
 :root {
   --primary-indigo: #6366f1;
   --primary-dark: #4f46e5;
-  --accent-emerald: #10b981;  /* Baja */ 
-  --warning-amber: #f59e0b;   /* Media */
-  --danger-red: #ef4444;      /* Alta */
-  --bg-body: #0f172a;
-  --surface-main: #1e293b;
-  --surface-card: #334155;
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
+  --accent-emerald: #10b981;  
+  --warning-amber: #f59e0b;   
+  --danger-red: #ef4444;      
+  --bg-body: #0f172a;         
+  --surface-main: #1e293b;    
+  --surface-card: #334155;    
+  --text-primary: #f8fafc;    
+  --text-secondary: #94a3b8;  
 }
+
+/* resetea los márgenes y aplica la fuente del sistema */
 * {
   margin: 0;
   padding: 0;
@@ -18,84 +20,272 @@
   font-family: system-ui, -apple-system, sans-serif;
 }
 
+/* aplica el fondo oscuro y quita el scroll de la página entera */
 body {
   background-color: var(--bg-body);
   color: var(--text-primary);
-  min-height: 100vh;
-  padding: 2rem;
+  height: 100vh;
+  overflow: hidden; 
 }
 
-/* Ocultamos los <br> y ordenamos el formulario en vertical */
-#taskForm br {
-  display: none;
+/* usa flexbox para alinear el menú y el contenido */
+.layout {
+  display: flex;
+  height: 100vh;
 }
 
-#taskForm {
+/* estilo base del menú lateral izquierdo */
+.sidebar {
+  width: 260px;
+  background-color: var(--bg-body);
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
-  max-width: 420px;
-  margin-top: 1rem;
+  padding: 1.5rem 1rem;
+  border-right: 1px solid var(--surface-main);
 }
 
-/* Estilo para los inputs, select y fecha */
-#taskForm input,
-#taskForm select {
+/* tamaño del título del proyecto en el menú */
+.sidebar-brand h2 {
+  font-size: 1.5rem;
+  padding-left: 1rem;
+  margin-bottom: 2rem;
+}
+
+/* empuja los elementos hacia arriba */
+.sidebar-nav {
+  flex-grow: 1;
+}
+
+/* quita los puntos de la lista y separa los botones */
+.sidebar-nav ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* forma y transiciones de los enlaces del menú */
+.nav-item {
+  display: block;
+  text-decoration: none;
+  color: var(--text-secondary);
+  padding: 0.8rem 1rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+}
+
+/* ilumina el fondo del botón al pasar el ratón */
+.nav-item:hover {
   background-color: var(--surface-main);
+  color: var(--text-primary);
+}
+
+/* estilo del botón activo en el menú */
+.nav-item.active {
+  background-color: var(--primary-indigo);
+  color: #fff;
+  font-weight: 500;
+}
+
+/* contenedor del perfil en la zona inferior */
+.sidebar-footer {
+  margin-top: auto;
+  padding: 1rem 0.5rem;
+}
+
+/* alinea el avatar y el texto del perfil */
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* círculo morado para la foto de perfil */
+.avatar {
+  background-color: var(--primary-indigo);
+  color: white;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+/* coloca nombre y rol en vertical */
+.user-info {
+  display: flex;
+  flex-direction: column;
+}
+
+/* nombre de usuario en negrita */
+.user-info .name {
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+/* texto del rol en gris */
+.user-info .role {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+/* zona central donde cargan las pantallas sin padding general */
+.main-content {
+  flex-grow: 1;
+  background-color: var(--surface-main);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  padding: 0;
+}
+
+/* barra superior de lado a lado */
+.view-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 3rem;
+  background-color: var(--bg-body);
+  border-bottom: 1px solid var(--surface-card);
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* título de la barra superior */
+.view-header h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* espacio interior para el contenido de las pantallas */
+.view-content {
+  padding: 2rem 3rem;
+}
+
+/* aplica el mismo diseño a todas las cajas de texto y opciones */
+#taskForm input,
+#taskForm select,
+.filters-container input,
+.filters-container select,
+#gastosForm input {
+  background-color: var(--bg-body);
   border: 1px solid var(--surface-card);
   color: var(--text-primary);
-  padding: 0.65rem 0.8rem;/*padding del formulario*/
+  padding: 0.65rem 0.8rem;
   border-radius: 6px;
   outline: none;
   font-size: 0.9rem;
-  color-scheme: dark; /* Hace que el selector de fecha sea oscuro*/
+  color-scheme: dark;
   transition: border-color 0.2s ease;
 }
 
+/* resalta el borde de morado al escribir */
 #taskForm input:focus,
-#taskForm select:focus {
+#taskForm select:focus,
+.filters-container input:focus,
+.filters-container select:focus,
+#gastosForm input:focus {
   border-color: var(--primary-indigo);
 }
 
-/* Botón Añadir tarea */
-#submitTask {
+/* diseño de los botones principales morados */
+#submitTask,
+#submitGasto,
+.btn-header {
   background-color: var(--primary-indigo);
   color: #ffffff;
   border: none;
-  padding: 0.75rem;
+  padding: 0.75rem 1.2rem;
   border-radius: 6px;
   font-weight: bold;
   cursor: pointer;
   transition: background-color 0.2s ease;
-  margin-top: 0.25rem;
 }
 
-#submitTask:hover {
+/* oscurece los botones principales al pasar el ratón */
+#submitTask:hover,
+#submitGasto:hover,
+.btn-header:hover {
   background-color: var(--primary-dark);
 }
 
-/* Contenedor de la lista */
-#taskList {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  margin-top: 1.5rem;
-  max-width: 420px;
+/* diseño de los botones pequeños de editar y eliminar */
+#taskList li button,
+.btn-delete-gasto {
+  background-color: var(--surface-card);
+  color: var(--text-secondary);
+  border: none;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
 
-/* Tarjeta de cada tarea */
-#taskList li {
-  background-color: var(--surface-main);
+/* pinta los botones pequeños de morado al pasar el ratón */
+#taskList li button:hover:not(:disabled),
+.btn-delete-gasto:hover {
+  background-color: var(--primary-indigo);
+  color: #ffffff;
+}
+
+/* hace transparente el botón si está desactivado */
+#taskList li button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* diseño base de las tarjetas de lista de tareas y gastos */
+#taskList li,
+.gasto-item {
+  background-color: var(--bg-body);
   padding: 1rem;
   border-radius: 8px;
   display: flex; 
   justify-content: space-between;
   align-items: center;
-  border-left: 5px solid var(--border-color, var(--primary-indigo));
   gap: 8px;
 }
-/*Colores según prioridad de la tarea*/
+
+/* el texto de la tarjeta ocupa el espacio libre */
+#taskList li span,
+.gasto-concepto {
+  flex-grow: 1;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+}
+
+/* ordena el formulario y lista de tareas en vertical */
+#taskForm,
+#taskList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 420px;
+}
+
+/* ordena los filtros en horizontal */
+.filters-container {
+  display: flex;
+  gap: 1rem;
+  margin: 2rem 0 1rem;
+  max-width: 420px;
+}
+
+/* la barra de búsqueda ocupa todo el espacio sobrante */
+.filters-container input {
+  flex-grow: 1;
+}
+
+/* añade el borde izquierdo de color a las tareas */
+#taskList li {
+  border-left: 5px solid var(--border-color, var(--primary-indigo));
+}
+
 #taskList li.priority-alta {
   --border-color: var(--danger-red);
 }
@@ -107,59 +297,208 @@ body {
 #taskList li.priority-baja {
   --border-color: var(--accent-emerald);
 }
-/* Texto dentro de la tarea */
-#taskList li span {
-  font-size: 0.9rem;
-  color: var(--text-primary);
-  flex-grow: 1;/* Hace que el texto se expanda hasta el final de la tarea */
+
+/* divide la pantalla de gastos en dos columnas */
+.gastos-layout {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
 }
 
-/* Botones dentro de la lista */
-#taskList li button {
+/* da fondo a las cajas de historial y nuevo gasto */
+.gastos-historial,
+.gastos-registro {
+  background-color: var(--surface-main);
+  padding: 1.5rem;
+  border-radius: 8px;
+  flex: 1;
+}
+
+/* margen y tamaño de los títulos de gastos */
+.gastos-historial h3,
+.gastos-registro h3 {
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+}
+
+/* lista de gastos en vertical */
+#gastosList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* formulario de gastos en vertical */
+#gastosForm {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* borde rojo fijo para los gastos */
+.gasto-item {
+  border-left: 5px solid var(--danger-red);
+}
+
+/* agrupa el precio y el botón de borrar */
+.gasto-controles {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* número del precio en rojo y negrita */
+.gasto-cantidad {
+  color: var(--danger-red);
+  font-weight: bold;
+}
+
+/* estructura general de dos columnas para tareas */
+.tasks-layout {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+}
+
+.tasks-main-col {
+  flex: 2;
+}
+
+.tasks-side-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* contenedor estilo tarjeta grande de tareas */
+.tasks-card-container {
+  background-color: var(--surface-main);
+  padding: 1.5rem;
+  border-radius: 12px;
+  border: 1px solid var(--surface-card);
+}
+
+.tasks-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+
+.tasks-card-header h3 {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  letter-spacing: 0.5px;
+}
+
+.tasks-badges {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.badge {
+  font-size: 0.7rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 12px;
   background-color: var(--surface-card);
   color: var(--text-secondary);
-  border: none;
-  padding: 0.4rem 0.8rem;
-  border-radius: 6px;
-  font-size: 0.8rem;
+  font-weight: bold;
   cursor: pointer;
-  transition: all 0.2s ease;
 }
 
-#taskList li button:hover:not(:disabled) {
+.badge.active {
   background-color: var(--primary-indigo);
-  color: #ffffff;
+  color: #fff;
 }
 
-#taskList li button:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-.filters-container {
+/* formulario integrado en la tarjeta */
+#taskForm {
   display: flex;
-  gap: 1rem;
-  margin-top: 2rem;
+  gap: 0.75rem;
   margin-bottom: 1rem;
-  max-width: 420px;
+  max-width: 100%;
 }
 
-.filters-container input,
-.filters-container select {
-  background-color: var(--surface-main);
+#taskForm input {
+  flex-grow: 1;
+  background-color: var(--bg-body);
   border: 1px solid var(--surface-card);
   color: var(--text-primary);
   padding: 0.65rem 0.8rem;
   border-radius: 6px;
   outline: none;
+}
+
+#submitTask {
+  background-color: var(--primary-indigo);
+  color: #fff;
+  border: none;
+  padding: 0.65rem 1.2rem;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* widgets de la columna derecha (categorías y progreso) */
+.side-widget {
+  background-color: var(--surface-main);
+  padding: 1.5rem;
+  border-radius: 12px;
+  border: 1px solid var(--surface-card);
+}
+
+.side-widget h3 {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+  letter-spacing: 0.5px;
+}
+
+.category-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--bg-body);
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 0.5rem;
   font-size: 0.9rem;
-  color-scheme: dark;
 }
 
-.filters-container input {
-  flex-grow: 1; /* Hace que la barra de búsqueda ocupe el mayor espacio posible */
+.category-count {
+  background-color: var(--surface-card);
+  color: var(--text-primary);
+  font-size: 0.75rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 50%;
+  font-weight: bold;
 }
 
-.filters-container input:focus,
-.filters-container select:focus {
-  border-color: var(--primary-indigo);
+.progress-percentage {
+  font-size: 1.75rem;
+  font-weight: bold;
+  color: var(--accent-emerald);
+  margin-bottom: 0.5rem;
+}
+
+.progress-bar-bg {
+  width: 100%;
+  height: 8px;
+  background-color: var(--bg-body);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 0.75rem;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background-color: var(--accent-emerald);
+  border-radius: 4px;
+}
+
+.progress-text {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
 }
