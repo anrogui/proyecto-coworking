@@ -9,7 +9,7 @@
   <body>
     <div id="app" class="layout">
       
-      <!-- MENÚ LATERAL -->
+      <!-- menú lateral -->
       <aside class="sidebar">
         <div class="sidebar-brand">
           <h2>LifeOS</h2>
@@ -33,10 +33,10 @@
         </div>
       </aside>
 
-      <!-- ÁREA PRINCIPAL -->
+      <!-- área principal -->
       <main class="main-content">
         
-        <!-- VISTA 1: GESTIÓN DE TAREAS -->
+        <!-- gestión de tareas -->
         <section id="view-tareas" class="view-section" style="display: block;">
           <header class="view-header">
             <h2>Gestión de Tareas</h2>
@@ -46,21 +46,19 @@
           <div class="view-content">
             <div class="tasks-layout">
               
-              <!-- Columna izquierda: Tareas pendientes, formulario y filtros -->
+              <!-- columna izquierda: tareas pendientes, formulario y filtros -->
               <div class="tasks-main-col">
                 <div class="tasks-card-container">
                   <div class="tasks-card-header">
                     <h3>LISTA DE TAREAS PENDIENTES</h3>
-                    <div class="tasks-badges">
-                      <span class="badge active">TODAS</span>
-                      <span class="badge">URGENTES</span>
-                    </div>
                   </div>
 
-                  <!-- Formulario de nueva tarea -->
+                  <!-- formulario de nueva tarea con categoría -->
                   <form id="taskForm">
-                    <input type="text" id="taskInput" placeholder="Nombre de la tarea" />
+                    <input type="text" id="taskInput" placeholder="Nombre de la tarea" required />
                     <input type="text" id="taskDescription" placeholder="Descripción de la tarea" />
+                    <!-- el js rellenará los <option> de este select -->
+                    <select id="taskCategory"></select>
                     <select id="taskPriority">
                       <option value="baja">Baja</option>
                       <option value="media" selected>Media</option>
@@ -70,7 +68,7 @@
                     <button type="submit" id="submitTask">Añadir tarea</button>
                   </form>
 
-                  <!-- Filtros de búsqueda -->
+                  <!-- filtros de búsqueda -->
                   <div class="filters-container">
                     <input type="text" id="searchInput" placeholder="Buscar por nombre o descripción..." />
                     <select id="filterPriority">
@@ -81,17 +79,23 @@
                     </select>
                   </div>
 
-                  <!-- Lista donde se pintan las tareas -->
+                  <!-- lista donde se pintan las tareas -->
                   <ul id="taskList"></ul>
                 </div>
               </div>
 
-              <!-- Columna derecha: Widgets (Categorías vacías y Progreso) -->
+              <!-- columna derecha: widgets de categorías y progreso -->
               <div class="tasks-side-col">
+                
                 <div class="side-widget">
                   <h3>CATEGORÍAS</h3>
+                  <!-- formulario para añadir nuevas categorías -->
+                  <form id="categoriaForm" class="categoria-form">
+                    <input type="text" id="nuevaCategoriaInput" placeholder="Nueva categoría..." required />
+                    <button type="submit" id="btnAñadirCategoria">+</button>
+                  </form>
                   <div id="categoriasList">
-                    <!-- Contenedor vacío preparado para el futuro -->
+                    <!-- contenedor vacío donde el js pintará el conteo de categorías -->
                   </div>
                 </div>
 
@@ -103,13 +107,13 @@
                   </div>
                   <p class="progress-text">12 de 16 tareas completadas</p>
                 </div>
-              </div>
 
+              </div>
             </div>
           </div>
         </section>
 
-        <!-- VISTA 2: CONTROL DE GASTOS -->
+        <!-- gestión de gastos -->
         <section id="view-gastos" class="view-section" style="display: none;">
           <header class="view-header">
             <h2>Control de Gastos Diarios</h2>
@@ -119,18 +123,20 @@
           <div class="view-content">
             <div class="gastos-layout">
               
-              <!-- Columna izquierda: Historial -->
+              <!-- columna izquierda: historial -->
               <div class="gastos-historial">
                 <h3>Historial Reciente</h3>
                 <ul id="gastosList"></ul>
               </div>
               
-              <!-- Columna derecha: Registro de nuevos gastos -->
+              <!-- columna derecha: registro de nuevos gastos con categoría -->
               <div class="gastos-registro">
                 <h3>Nuevo Registro</h3>
                 <form id="gastosForm">
-                  <input type="text" id="gastoConcepto" placeholder="Concepto (ej. Libro)" />
-                  <input type="number" id="gastoCantidad" placeholder="Cantidad (€)" step="0.01" />
+                  <input type="text" id="gastoConcepto" placeholder="Concepto (ej. Libro)" required />
+                  <input type="number" id="gastoCantidad" placeholder="Cantidad (€)" step="0.01" required />
+                  <!-- el js rellenará los <option> de este select -->
+                  <select id="gastoCategory"></select>
                   <button type="submit" id="submitGasto">Guardar Gasto</button>
                 </form>
               </div>

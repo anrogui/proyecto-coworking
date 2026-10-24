@@ -1,22 +1,23 @@
 // exportamos la función para poder usarla en el main.js
 export function initGastos() {
-  // Seleccionar elementos del DOM de gastos
+  // seleccionar elementos del dom de gastos
   const gastosForm = document.getElementById('gastosForm')
   const gastosList = document.getElementById('gastosList')
   const gastoConcepto = document.getElementById('gastoConcepto')
   const gastoCantidad = document.getElementById('gastoCantidad')
+  const gastoCategory = document.getElementById('gastoCategory') // pillamos el select de la categoría
 
-  // Cargar gastos desde localStorage al iniciar
+  // cargar gastos desde localstorage al iniciar
   let gastos = JSON.parse(localStorage.getItem('gastos')) || []
 
-  // Guardar en localStorage
+  // guardar en localstorage
   const saveGastosToLocalStorage = () => {
     localStorage.setItem('gastos', JSON.stringify(gastos))
   }
 
-  // Crear y pintar los nodos de gastos
+  // crear y pintar los nodos de gastos
   const renderGastos = () => {
-    gastosList.innerHTML = '' // Limpiar lista visualmente
+    gastosList.innerHTML = '' // limpiar lista visualmente
 
     gastos.forEach(gasto => {
       // crea la tarjeta principal de la lista y le añade su clase css
@@ -24,9 +25,14 @@ export function initGastos() {
       li.classList.add('gasto-item')
 
       // crea el texto con el nombre del gasto y le asigna su clase css
-      const conceptoSpan = document.createElement('span')
-      conceptoSpan.textContent = gasto.concepto
-      conceptoSpan.classList.add('gasto-concepto')
+      const conceptoDiv = document.createElement('div')
+      conceptoDiv.classList.add('gasto-concepto')
+      conceptoDiv.textContent = `${gasto.concepto} `
+
+      // añade la categoría al lado del concepto
+      const categoriaSmall = document.createElement('small')
+      categoriaSmall.textContent = `[${gasto.categoria || 'Otros'}]`
+      conceptoDiv.appendChild(categoriaSmall)
 
       // crea el contenedor invisible para agrupar el precio y el botón a la derecha
       const controlesDiv = document.createElement('div')
@@ -45,11 +51,8 @@ export function initGastos() {
 
       // detecta el clic en el botón para borrar ese gasto específico
       deleteBtn.addEventListener('click', () => {
-        // elimina el gasto de la lista filtrando su id
         gastos = gastos.filter(g => g.id !== gasto.id)
-        // guarda la lista actualizada en el navegador
         saveGastosToLocalStorage()
-        // vuelve a pintar la lista visualmente sin el gasto borrado
         renderGastos()
       })
 
@@ -58,7 +61,7 @@ export function initGastos() {
       controlesDiv.appendChild(deleteBtn)
       
       // mete el texto del concepto y la cajita derecha dentro de la tarjeta
-      li.appendChild(conceptoSpan)
+      li.appendChild(conceptoDiv)
       li.appendChild(controlesDiv)
       
       // añade la tarjeta terminada a la lista html
@@ -66,15 +69,16 @@ export function initGastos() {
     })
   }
 
-  // Pintar los gastos la primera vez que se carga
+  // pintar los gastos la primera vez que se carga
   renderGastos()
 
-  // Evento al enviar el formulario de gastos
+  // evento al enviar el formulario de gastos
   gastosForm.addEventListener('submit', (event) => {
     event.preventDefault()
 
     const concepto = gastoConcepto.value.trim()
     const cantidad = gastoCantidad.value
+    const categoria = gastoCategory.value // guardamos la categoría elegida
 
     if (!concepto || !cantidad) {
       alert('Por favor, rellena el concepto y la cantidad del gasto.')
@@ -84,7 +88,8 @@ export function initGastos() {
     const nuevoGasto = {
       id: crypto.randomUUID(),
       concepto: concepto,
-      cantidad: cantidad
+      cantidad: cantidad,
+      categoria: categoria
     }
 
     gastos.push(nuevoGasto)
@@ -92,6 +97,6 @@ export function initGastos() {
     
     renderGastos()
     gastosForm.reset()
-    gastoConcepto.focus() // Devuelve el cursor al primer campo
+    gastoConcepto.focus() // devuelve el cursor al primer campo
   })
 }
