@@ -45,27 +45,22 @@
 
           <div class="view-content">
             <div class="tasks-layout">
-              
-              <!-- columna izquierda: tareas pendientes, formulario y filtros -->
+              <!-- columna izquierda: lista, formulario rápido y filtros -->
               <div class="tasks-main-col">
                 <div class="tasks-card-container">
                   <div class="tasks-card-header">
                     <h3>LISTA DE TAREAS PENDIENTES</h3>
+                    <div class="tasks-badges">
+                      <span class="badge active">TODAS</span>
+                      <span class="badge">URGENTES</span>
+                    </div>
                   </div>
 
-                  <!-- formulario de nueva tarea con categoría -->
-                  <form id="taskForm">
-                    <input type="text" id="taskInput" placeholder="Nombre de la tarea" required />
-                    <input type="text" id="taskDescription" placeholder="Descripción de la tarea" />
-                    <!-- el js rellenará los <option> de este select -->
-                    <select id="taskCategory"></select>
-                    <select id="taskPriority">
-                      <option value="baja">Baja</option>
-                      <option value="media" selected>Media</option>
-                      <option value="alta">Alta</option>
-                    </select>
-                    <input type="date" id="taskDuedate" />
-                    <button type="submit" id="submitTask">Añadir tarea</button>
+                  <!-- formulario rápido de tarea -->
+                  <form id="quickTaskForm" class="quick-form">
+                    <input type="text" id="quickTaskInput" placeholder="Añadir tarea rápida..." required />
+                    <input type="date" id="quickTaskDuedate" required />
+                    <button type="submit" class="btn-añadir-rapido">Añadir</button>
                   </form>
 
                   <!-- filtros de búsqueda -->
@@ -84,19 +79,15 @@
                 </div>
               </div>
 
-              <!-- columna derecha: widgets de categorías y progreso -->
+              <!-- columna derecha: categorías y progreso -->
               <div class="tasks-side-col">
-                
                 <div class="side-widget">
                   <h3>CATEGORÍAS</h3>
-                  <!-- formulario para añadir nuevas categorías -->
                   <form id="categoriaForm" class="categoria-form">
                     <input type="text" id="nuevaCategoriaInput" placeholder="Nueva categoría..." required />
                     <button type="submit" id="btnAñadirCategoria">+</button>
                   </form>
-                  <div id="categoriasList">
-                    <!-- contenedor vacío donde el js pintará el conteo de categorías -->
-                  </div>
+                  <div id="categoriasList"></div>
                 </div>
 
                 <div class="side-widget">
@@ -107,7 +98,6 @@
                   </div>
                   <p class="progress-text">12 de 16 tareas completadas</p>
                 </div>
-
               </div>
             </div>
           </div>
@@ -117,37 +107,106 @@
         <section id="view-gastos" class="view-section" style="display: none;">
           <header class="view-header">
             <h2>Control de Gastos Diarios</h2>
+            <!-- fíjate bien que este id tiene que coincidir con el JS -->
             <button class="btn-header" id="btnHeaderGasto">+ Nuevo Gasto</button>
           </header>
           
           <div class="view-content">
             <div class="gastos-layout">
-              
               <!-- columna izquierda: historial -->
               <div class="gastos-historial">
                 <h3>Historial Reciente</h3>
                 <ul id="gastosList"></ul>
               </div>
-              
-              <!-- columna derecha: registro de nuevos gastos con categoría -->
+
+              <!-- columna derecha: registro rápido de gastos -->
               <div class="gastos-registro">
-                <h3>Nuevo Registro</h3>
-                <form id="gastosForm">
-                  <input type="text" id="gastoConcepto" placeholder="Concepto (ej. Libro)" required />
-                  <input type="number" id="gastoCantidad" placeholder="Cantidad (€)" step="0.01" required />
-                  <!-- el js rellenará los <option> de este select -->
-                  <select id="gastoCategory"></select>
-                  <button type="submit" id="submitGasto">Guardar Gasto</button>
+                <h3>Registro Rápido</h3>
+                <form id="quickGastoForm" class="quick-form-vertical">
+                  <input type="text" id="quickGastoConcepto" placeholder="Concepto (ej. Café)" required />
+                  <input type="number" id="quickGastoCantidad" placeholder="Cantidad (€)" step="0.01" required />
+                  <button type="submit" class="btn-añadir-rapido">Añadir Gasto</button>
                 </form>
               </div>
-
             </div>
           </div>
         </section>
 
       </main>
+
+      <!-- modales (van fuera del main, justo antes de cerrar el div app) -->
+      
+      <!-- modal para tareas completo -->
+      <dialog id="modalTarea" class="mi-modal">
+        <h2>Nueva Tarea</h2>
+        <form id="taskForm" class="modal-form-vertical">
+          
+          <div class="form-group">
+            <label for="taskInput">Descripción Corta</label>
+            <input type="text" id="taskInput" placeholder="Ej: Estudiar PHP" required />
+          </div>
+
+          <div class="form-group">
+            <label for="taskDescription">Detalles / Notas</label>
+            <textarea id="taskDescription" placeholder="Añade más detalles aquí..." rows="3"></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="taskPriority">Prioridad</label>
+              <select id="taskPriority">
+                <option value="baja">Baja</option>
+                <option value="media" selected>Media</option>
+                <option value="alta">Alta</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="taskCategory">Categoría</label>
+              <select id="taskCategory"></select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="taskDuedate">Fecha Límite</label>
+            <input type="date" id="taskDuedate" required />
+          </div>
+          
+          <div class="modal-acciones">
+            <button type="button" id="btnCancelarTarea" class="btn-cancelar">Cancelar</button>
+            <button type="submit" id="submitTask" class="btn-guardar">Guardar Tarea</button>
+          </div>
+        </form>
+      </dialog>
+
+      <!-- modal para gastos completo -->
+      <dialog id="modalGasto" class="mi-modal">
+        <h2>Nuevo Gasto</h2>
+        <form id="gastosForm" class="modal-form-vertical">
+          
+          <div class="form-group">
+            <label for="gastoConcepto">Concepto</label>
+            <input type="text" id="gastoConcepto" placeholder="Ej: Libro de JS" required />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="gastoCantidad">Cantidad (€)</label>
+              <input type="number" id="gastoCantidad" placeholder="0.00" step="0.01" required />
+            </div>
+            <div class="form-group">
+              <label for="gastoCategory">Categoría</label>
+              <select id="gastoCategory"></select>
+            </div>
+          </div>
+          
+          <div class="modal-acciones">
+            <button type="button" id="btnCancelarGasto" class="btn-cancelar">Cancelar</button>
+            <button type="submit" id="submitGasto" class="btn-guardar">Guardar Gasto</button>
+          </div>
+        </form>
+      </dialog>
+
     </div>
-    
     <script type="module" src="./src/main.js"></script>
   </body>
 </html>
