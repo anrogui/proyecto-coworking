@@ -3,26 +3,314 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Proyecto Coworking </title>
+    <title>LifeOS - Tu vida Digital</title>
     <link rel="stylesheet" href="./src/style.css" />
   </head>
   <body>
-    <div id="app">
-      <h1>Mis Tareas</h1>
+    <div id="app" class="layout">
+      
+      <!-- menú lateral -->
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <h2>LifeOS</h2>
+        </div>
+      
+        <nav class="sidebar-nav">
+          <ul id="menuList">
+            <li><a href="#view-resumen" class="nav-item active">Resumen</a></li>
+            <li><a href="#view-tareas" class="nav-item">Tareas</a></li>
+            <li><a href="#view-gastos" class="nav-item">Gastos</a></li>
+            <li><a href="#view-eventos" class="nav-item">Eventos</a></li>
+          </ul>
+        </nav>
 
-      <form id="taskForm">
-        <input type="text" id="taskInput" placeholder="Nombre de la tarea" /> <br />
-        <input type="text" id="taskDescription" placeholder="Descripción de la tarea" /> <br />
-        <select id="taskPriority">
-          <option value="baja">Baja</option>
-          <option value="media">Media</option>
-          <option value="alta">Alta</option>
-        </select><br />
-        <input type="date" id="taskDuedate" /> <br />
-        <button type="submit" id="submitTask">Añadir tarea</button>
-      </form>
+        <div class="sidebar-footer">
+          <div class="user-profile">
+            <div class="avatar">U</div>
+            <div class="user-info">
+              <span class="name">user</span>
+              <span class="role">Configuración</span>
+            </div>
+          </div>
+        </div>
+      </aside>
 
-      <ul id="taskList"></ul>
+      <!-- área principal -->
+      <main class="main-content">
+        
+        <!-- vista de resumen general (Por defecto abierta) -->
+        <section id="view-resumen" class="view-section" style="display: block;">
+          <header class="view-header">
+            <h2>Panel Principal — Hola, user</h2>
+          </header>
+          
+          <div class="view-content">
+            <!-- tarjetas superiores del wireframe -->
+            <div class="resumen-grid-top">
+              
+              <!-- balance gastos mes -->
+              <div class="tasks-card-container resumen-card">
+                <h3 class="resumen-card-title">BALANCE GASTOS MES</h3>
+                <div class="resumen-card-value accent-green" id="resumenGastado">0,00 €</div>
+                <div class="resumen-card-sub" id="resumenLimiteText">Límite: 0,00 €</div>
+              </div>
+
+              <!-- tareas pendientes -->
+              <div class="tasks-card-container resumen-card">
+                <h3 class="resumen-card-title">TAREAS PENDIENTES</h3>
+                <div class="resumen-card-value" id="resumenPendientesNum">0 Tareas</div>
+                <div class="resumen-card-sub text-danger" id="resumenUrgentesText">0 Urgentes</div>
+              </div>
+
+              <!-- estado general -->
+              <div class="tasks-card-container resumen-card">
+                <h3 class="resumen-card-title">ESTADO GENERAL</h3>
+                <div class="resumen-card-value accent-indigo" id="resumenCompletadasNum">0%</div>
+                <div class="resumen-card-sub">Tareas completadas</div>
+              </div>
+
+            </div>
+
+            <!-- sección inferior (dos columnas) -->
+            <div class="resumen-grid-bottom">
+              
+              <!-- próximas entregas (esta semana) -->
+              <div class="tasks-card-container resumen-card">
+                <h3 class="resumen-card-title">PRÓXIMAS ENTREGAS</h3>
+                <div id="resumenEventosList" class="resumen-entregas-list">
+                  <p class="resumen-empty-text">No hay entregas pendientes para esta semana.</p>
+                </div>
+              </div>
+
+              <!-- nota rápida interactiva -->
+              <div class="tasks-card-container resumen-card nota-card">
+                <h3 class="resumen-card-title">NOTA RÁPIDA</h3>
+                <textarea id="notaRapidaInput" placeholder="Escribe aquí tus notas rápidas..." rows="5"></textarea>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+        <!-- gestión de tareas -->
+        <section id="view-tareas" class="view-section" style="display: none;">
+          <header class="view-header">
+            <h2>Gestión de Tareas</h2>
+            <button class="btn-header" id="btnHeaderTarea">+ Nueva Tarea</button>
+          </header>
+
+          <div class="view-content">
+            <div class="tasks-layout">
+              <div class="tasks-main-col">
+                <div class="tasks-card-container">
+                  <div class="tasks-card-header">
+                    <h3>LISTA DE TAREAS PENDIENTES</h3>
+                    <div class="tasks-badges">
+                      <span class="badge active">TODAS</span>
+                      <span class="badge">URGENTES</span>
+                    </div>
+                  </div>
+
+                  <form id="quickTaskForm" class="quick-form">
+                    <input type="text" id="quickTaskInput" placeholder="Añadir tarea rápida..." required />
+                    <input type="date" id="quickTaskDuedate" required />
+                    <button type="submit" class="btn-añadir-rapido">Añadir</button>
+                  </form>
+
+                  <div class="search-section">
+                    <h3 class="search-title">BUSCAR TAREAS</h3>
+                    <div class="filters-container">
+                      <input type="text" id="searchInput" placeholder="Buscar por nombre o descripción..." />
+                      <select id="filterPriority">
+                        <option value="todas">Todas las prioridades</option>
+                        <option value="alta">Alta</option>
+                        <option value="media">Media</option>
+                        <option value="baja">Baja</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <ul id="taskList"></ul>
+                </div>
+              </div>
+
+              <div class="tasks-side-col">
+                <div class="side-widget">
+                  <h3>CATEGORÍAS</h3>
+                  <form id="categoriaForm" class="categoria-form">
+                    <input type="text" id="nuevaCategoriaInput" placeholder="Nueva categoría..." required />
+                    <button type="submit" id="btnAñadirCategoria">+</button>
+                  </form>
+                  <div id="categoriasList"></div>
+                </div>
+
+                <div class="side-widget">
+                  <h3>PROGRESO SEMANAL</h3>
+                  <div class="progress-percentage" id="taskProgressPercentage">0%</div>
+                  <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="taskProgressBar" style="width: 0%;"></div>
+                  </div>
+                  <p class="progress-text" id="taskProgressText">0 de 0 tareas completadas</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- gestión de gastos -->
+        <section id="view-gastos" class="view-section" style="display: none;">
+          <header class="view-header">
+            <h2>Control de Gastos Diarios</h2>
+            <button class="btn-header" id="btnHeaderGasto">+ Nuevo Gasto</button>
+          </header>
+          
+          <div class="view-content">
+            <div class="gastos-layout">
+              <div class="gastos-historial">
+                <h3>Historial Reciente</h3>
+                <ul id="gastosList"></ul>
+              </div>
+
+              <div class="gastos-registro">
+                <div class="side-widget budget-widget">
+                  <h3>PRESUPUESTO</h3>
+                  <div class="budget-display">
+                    <span id="txtGastado" class="text-danger">0.00 €</span>
+                    <span class="budget-limit">/ <span id="txtPresupuesto">0.00 €</span></span>
+                  </div>
+                  <div class="progress-bar-bg">
+                    <div id="barPresupuesto" class="progress-bar-fill budget-fill"></div>
+                  </div>
+                  <form id="formPresupuesto" class="quick-form budget-form">
+                    <input type="number" id="inputPresupuesto" placeholder="Límite (€)..." step="0.01" required />
+                    <button type="submit" class="btn-añadir-rapido">Definir</button>
+                  </form>
+                </div>
+
+                <h3>Registro Rápido</h3>
+                <form id="quickGastoForm" class="quick-form-vertical">
+                  <input type="text" id="quickGastoConcepto" placeholder="Concepto (ej. Café)" required />
+                  <input type="number" id="quickGastoCantidad" placeholder="Cantidad (€)" step="0.01" required />
+                  <button type="submit" class="btn-añadir-rapido">Añadir Gasto</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- gestión de eventos -->
+        <section id="view-eventos" class="view-section" style="display: none;">
+          <header class="view-header">
+            <h2>Planificación de Eventos</h2>
+          </header>
+          
+          <div class="view-content">
+            <div class="gastos-layout">
+              <div class="gastos-historial">
+                <h3>Próximos Eventos</h3>
+                <ul id="eventosList" class="eventos-ul"></ul>
+              </div>
+
+              <div class="gastos-registro">
+                <h3>Nuevo Evento</h3>
+                <form id="eventoForm" class="modal-form-vertical evento-form-margin">
+                  <div class="form-group">
+                    <label for="eventoNombre">Nombre del Evento</label>
+                    <input type="text" id="eventoNombre" placeholder="Ej: Presentación de proyecto" required />
+                  </div>
+
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="eventoFecha">Fecha</label>
+                      <input type="date" id="eventoFecha" required />
+                    </div>
+                    <div class="form-group">
+                      <label for="eventoHora">Hora</label>
+                      <input type="time" id="eventoHora" />
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="eventoUbicacion">Notas</label>
+                    <input type="text" id="eventoNotas" placeholder="Introduce tus notas aquí..." />
+                  </div>
+                  
+                  <button type="submit" class="btn-guardar btn-full-width">Guardar Evento</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- modales -->
+      <dialog id="modalTarea" class="mi-modal">
+        <h2>Nueva Tarea</h2>
+        <form id="taskForm" class="modal-form-vertical">
+          <div class="form-group">
+            <label for="taskInput">Descripción Corta</label>
+            <input type="text" id="taskInput" placeholder="Ej: Estudiar PHP" required />
+          </div>
+
+          <div class="form-group">
+            <label for="taskDescription">Notas</label>
+            <textarea id="taskDescription" placeholder="Añade tus notas aquí..." rows="3"></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="taskPriority">Prioridad</label>
+              <select id="taskPriority">
+                <option value="baja">Baja</option>
+                <option value="media" selected>Media</option>
+                <option value="alta">Alta</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="taskCategory">Categoría</label>
+              <select id="taskCategory"></select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="taskDuedate">Fecha Límite</label>
+            <input type="date" id="taskDuedate" required />
+          </div>
+          
+          <div class="modal-acciones">
+            <button type="button" id="btnCancelarTarea" class="btn-cancelar">Cancelar</button>
+            <button type="submit" id="submitTask" class="btn-guardar">Guardar Tarea</button>
+          </div>
+        </form>
+      </dialog>
+
+      <dialog id="modalGasto" class="mi-modal">
+        <h2>Nuevo Gasto</h2>
+        <form id="gastosForm" class="modal-form-vertical">
+          <div class="form-group">
+            <label for="gastoConcepto">Concepto</label>
+            <input type="text" id="gastoConcepto" placeholder="Ej: Libro de JS" required />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="gastoCantidad">Cantidad (€)</label>
+              <input type="number" id="gastoCantidad" placeholder="0.00" step="0.01" required />
+            </div>
+            <div class="form-group">
+              <label for="gastoCategory">Categoría</label>
+              <select id="gastoCategory"></select>
+            </div>
+          </div>
+          
+          <div class="modal-acciones">
+            <button type="button" id="btnCancelarGasto" class="btn-cancelar">Cancelar</button>
+            <button type="submit" id="submitGasto" class="btn-guardar">Guardar Gasto</button>
+          </div>
+        </form>
+      </dialog>
+
     </div>
     <script type="module" src="./src/main.js"></script>
   </body>

@@ -1,14 +1,18 @@
-/* Variables globales de color */
+/* variables globales */
 :root {
   --primary-indigo: #6366f1;
   --primary-dark: #4f46e5;
-  --bg-body: #0f172a;
-  --surface-main: #1e293b;
-  --surface-card: #334155;
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
+  --accent-emerald: #10b981;  
+  --warning-amber: #f59e0b;   
+  --danger-red: #ef4444;      
+  --bg-body: #0f172a;         
+  --surface-main: #1e293b;    
+  --surface-card: #334155;    
+  --text-primary: #f8fafc;    
+  --text-secondary: #94a3b8;  
 }
 
+/* reseteo básico */
 * {
   margin: 0;
   padding: 0;
@@ -19,90 +23,254 @@
 body {
   background-color: var(--bg-body);
   color: var(--text-primary);
-  min-height: 100vh;
-  padding: 2rem;
+  height: 100vh;
+  overflow: hidden; 
 }
 
-/* Ocultamos los <br> y ordenamos el formulario en vertical */
-#taskForm br {
-  display: none;
+.layout {
+  display: flex;
+  height: 100vh;
 }
 
-#taskForm {
+/* sidebar */
+.sidebar {
+  width: 260px;
+  background-color: var(--bg-body);
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
-  max-width: 420px;
-  margin-top: 1rem;
+  padding: 1.5rem 1rem;
+  border-right: 1px solid var(--surface-main);
 }
 
-/* Estilo para los inputs, select y fecha */
-#taskForm input,
-#taskForm select {
+.sidebar-brand h2 {
+  font-size: 1.5rem;
+  padding-left: 1rem;
+  margin-bottom: 2rem;
+}
+
+.sidebar-nav {
+  flex-grow: 1;
+}
+
+.sidebar-nav ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.nav-item {
+  display: block;
+  text-decoration: none;
+  color: var(--text-secondary);
+  padding: 0.8rem 1rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+}
+
+.nav-item:hover {
   background-color: var(--surface-main);
+  color: var(--text-primary);
+}
+
+.nav-item.active {
+  background-color: var(--primary-indigo);
+  color: #fff;
+  font-weight: 500;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding: 1rem 0.5rem;
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  background-color: var(--primary-indigo);
+  color: white;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.user-info .name {
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+.user-info .role {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+/* área principal */
+.main-content {
+  flex-grow: 1;
+  background-color: var(--surface-main);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  padding: 0;
+}
+
+.view-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 3rem;
+  background-color: var(--bg-body);
+  border-bottom: 1px solid var(--surface-card);
+  gap: 1rem;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.view-header h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.view-content {
+  padding: 2rem 3rem;
+}
+
+/* Rejilla y tarjetas del Resumen (Dashboard) */
+.resumen-grid-top {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.resumen-grid-bottom {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1.5rem;
+}
+
+.resumen-card {
+  margin: 0 !important;
+}
+
+.resumen-card-title {
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  margin-bottom: 0.75rem;
+}
+
+.resumen-card-value {
+  font-size: 1.75rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+.resumen-card-sub {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.accent-green { color: var(--accent-emerald); }
+.accent-indigo { color: var(--primary-indigo); }
+.text-danger { color: var(--danger-red); }
+
+.resumen-entregas-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.resumen-empty-text {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.resumen-evento-item {
+  background-color: var(--bg-body);
+  padding: 0.85rem 1rem;
+  border-radius: 8px;
+  border-left: 4px solid var(--primary-indigo);
+}
+
+.resumen-evento-titulo {
+  font-size: 0.95rem;
+  display: block;
+  color: var(--text-primary);
+}
+
+.resumen-evento-detalles {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  display: block;
+  margin-top: 4px;
+}
+
+.nota-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.nota-card textarea {
+  resize: none;
+  flex-grow: 1;
+}
+
+/* inputs globales oscuros */
+input, select, textarea {
+  background-color: var(--bg-body);
   border: 1px solid var(--surface-card);
   color: var(--text-primary);
   padding: 0.65rem 0.8rem;
   border-radius: 6px;
   outline: none;
   font-size: 0.9rem;
-  color-scheme: dark; /* Hace que el selector de fecha sea oscuro*/
+  color-scheme: dark;
   transition: border-color 0.2s ease;
+  font-family: inherit;
+  width: 100%;
 }
 
-#taskForm input:focus,
-#taskForm select:focus {
+input:focus, select:focus, textarea:focus {
   border-color: var(--primary-indigo);
 }
 
-/* Botón Añadir tarea */
-#submitTask {
+textarea {
+  resize: vertical;
+}
+
+/* botones principales */
+.btn-header {
   background-color: var(--primary-indigo);
   color: #ffffff;
   border: none;
-  padding: 0.75rem;
+  padding: 0.75rem 1.2rem;
   border-radius: 6px;
   font-weight: bold;
   cursor: pointer;
   transition: background-color 0.2s ease;
-  margin-top: 0.25rem;
 }
 
-#submitTask:hover {
+.btn-header:hover {
   background-color: var(--primary-dark);
 }
 
-/* Contenedor de la lista */
-#taskList {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  margin-top: 1.5rem;
-  max-width: 420px;
-}
-
-/* Tarjeta de cada tarea */
-#taskList li {
-  background-color: var(--surface-main);
-  padding: 1rem;
-  border-radius: 8px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-left: 4px solid var(--primary-indigo);
-  gap: 8px;
-}
-
-/* Texto dentro de la tarea */
-#taskList li span {
-  font-size: 0.9rem;
-  color: var(--text-primary);
-  flex-grow: 1;
-}
-
-/* Botones dentro de la lista */
-#taskList li button {
+#taskList li button,
+.btn-delete-gasto {
   background-color: var(--surface-card);
   color: var(--text-secondary);
   border: none;
@@ -113,7 +281,8 @@ body {
   transition: all 0.2s ease;
 }
 
-#taskList li button:hover:not(:disabled) {
+#taskList li button:hover:not(:disabled),
+.btn-delete-gasto:hover {
   background-color: var(--primary-indigo);
   color: #ffffff;
 }
@@ -121,4 +290,398 @@ body {
 #taskList li button:disabled {
   opacity: 0.4;
   cursor: not-allowed;
+}
+
+/* layout tareas */
+.tasks-layout {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+}
+
+.tasks-main-col {
+  flex: 2;
+}
+
+.tasks-side-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.tasks-card-container {
+  background-color: var(--surface-main);
+  padding: 1.5rem;
+  border-radius: 12px;
+  border: 1px solid var(--surface-card);
+}
+
+.tasks-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+
+.tasks-card-header h3 {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  letter-spacing: 0.5px;
+}
+
+.tasks-badges {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.badge {
+  font-size: 0.7rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 12px;
+  background-color: var(--surface-card);
+  color: var(--text-secondary);
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.badge.active {
+  background-color: var(--primary-indigo);
+  color: #fff;
+}
+
+/* formularios rápidos */
+.quick-form {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  width: 100%;
+}
+
+.quick-form-vertical {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.btn-añadir-rapido {
+  background-color: var(--surface-card);
+  color: var(--text-primary);
+  border: 1px solid var(--primary-indigo);
+  padding: 0.65rem 1.2rem;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn-añadir-rapido:hover {
+  background-color: var(--primary-indigo);
+  color: white;
+}
+
+/* Búsqueda de tareas */
+.search-section {
+  margin-top: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.search-title {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  letter-spacing: 0.5px;
+  margin-bottom: 0.5rem;
+}
+
+.search-section .filters-container {
+  margin-top: 0;
+}
+
+.filters-container {
+  display: flex;
+  gap: 1rem;
+  margin: 1.25rem 0;
+  width: 100%;
+}
+
+/* listas y tarjetas de tareas */
+#taskList li,
+.gasto-item {
+  background-color: var(--bg-body);
+  padding: 1rem;
+  border-radius: 8px;
+  display: flex; 
+  align-items: center; 
+  justify-content: flex-start; 
+  gap: 15px; 
+  margin-bottom: 0.75rem;
+}
+
+#taskList li span,
+.gasto-concepto {
+  flex-grow: 1;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  text-align: left;
+}
+
+#taskList li {
+  border-left: 5px solid var(--border-color, var(--primary-indigo));
+}
+
+#taskList li.priority-alta { --border-color: var(--danger-red); }
+#taskList li.priority-media { --border-color: var(--warning-amber); }
+#taskList li.priority-baja { --border-color: var(--accent-emerald); }
+
+#taskList li input[type="checkbox"] {
+  width: auto;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* widgets laterales y categorías */
+.side-widget {
+  background-color: var(--surface-main);
+  padding: 1.5rem;
+  border-radius: 12px;
+  border: 1px solid var(--surface-card);
+}
+
+.side-widget h3 {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+  letter-spacing: 0.5px;
+}
+
+.categoria-form {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.categoria-form button {
+  background-color: var(--primary-indigo);
+  color: white;
+  border: none;
+  padding: 0 0.8rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.2s ease;
+}
+
+.categoria-form button:hover {
+  background-color: var(--primary-dark);
+}
+
+/* Estilos clave para las categorías del widget lateral */
+.category-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--bg-body);
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.category-count {
+  background-color: var(--surface-card);
+  color: var(--text-primary);
+  font-size: 0.75rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 50%;
+  font-weight: bold;
+}
+
+.btn-borrar-categoria {
+  background: transparent;
+  border: none;
+  color: var(--danger-red);
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1rem;
+  padding: 0 4px;
+  transition: transform 0.2s ease;
+}
+
+.btn-borrar-categoria:hover {
+  transform: scale(1.3);
+}
+
+.progress-percentage {
+  font-size: 1.75rem;
+  font-weight: bold;
+  color: var(--accent-emerald);
+  margin-bottom: 0.5rem;
+}
+
+.progress-bar-bg {
+  width: 100%;
+  height: 8px;
+  background-color: var(--bg-body);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 0.75rem;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background-color: var(--accent-emerald);
+  border-radius: 4px;
+}
+
+.progress-text {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+/* layout gastos */
+.gastos-layout {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+}
+
+.gastos-historial,
+.gastos-registro {
+  background-color: var(--surface-main);
+  padding: 1.5rem;
+  border-radius: 8px;
+  flex: 1;
+}
+
+.gastos-historial h3,
+.gastos-registro h3 {
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+}
+
+#gastosList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.gasto-item {
+  border-left: 5px solid var(--danger-red);
+}
+
+.budget-widget {
+  margin-bottom: 2rem;
+}
+
+.budget-display {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+.budget-limit {
+  font-size: 1rem;
+  color: var(--text-secondary);
+}
+
+.budget-fill {
+  background-color: var(--primary-indigo);
+  transition: all 0.3s ease;
+}
+
+.budget-form {
+  margin-top: 1rem;
+  margin-bottom: 0;
+}
+
+/* eventos y modales */
+.eventos-ul {
+  list-style: none;
+  padding: 0;
+}
+
+.evento-form-margin {
+  margin-top: 1rem;
+}
+
+.btn-full-width {
+  margin-top: 1rem;
+  width: 100%;
+}
+
+.mi-modal {
+  width: 90%;
+  max-width: 450px;
+  border: 1px solid var(--surface-card);
+  border-radius: 12px;
+  padding: 1.5rem;
+  background-color: var(--surface-main);
+  color: var(--text-primary);
+  margin: auto; 
+}
+
+.mi-modal::backdrop {
+  background-color: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(2px);
+}
+
+.mi-modal h2 {
+  margin-bottom: 1.5rem;
+  font-size: 1.2rem;
+}
+
+.modal-form-vertical {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.modal-acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.btn-guardar {
+  background-color: var(--primary-indigo);
+  color: white;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn-cancelar {
+  background-color: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--surface-card);
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-cancelar:hover {
+  background-color: var(--surface-card);
+  color: white;
 }
