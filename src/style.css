@@ -555,3 +555,18 @@ textarea {
   background-color: var(--surface-card);
   color: white;
 }
+/* Botón para borrar categorías */
+.btn-borrar-categoria {
+  background: transparent;
+  border: none;
+  color: var(--danger-red);
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1rem;
+  padding: 0 4px;
+  transition: transform 0.2s ease;
+}
+
+.btn-borrar-categoria:hover {
+  transform: scale(1.3);
+}

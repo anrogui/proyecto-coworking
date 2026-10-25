@@ -107,7 +107,6 @@
         <section id="view-gastos" class="view-section" style="display: none;">
           <header class="view-header">
             <h2>Control de Gastos Diarios</h2>
-            <!-- fíjate bien que este id tiene que coincidir con el JS -->
             <button class="btn-header" id="btnHeaderGasto">+ Nuevo Gasto</button>
           </header>
           
@@ -119,8 +118,26 @@
                 <ul id="gastosList"></ul>
               </div>
 
-              <!-- columna derecha: registro rápido de gastos -->
+              <!-- columna derecha: presupuesto (US-09) y registro rápido -->
               <div class="gastos-registro">
+                
+                <!-- widget de presupuesto -->
+                <div class="side-widget" style="margin-bottom: 2rem;">
+                  <h3>PRESUPUESTO</h3>
+                  <div style="font-size: 1.5rem; font-weight: bold; margin-bottom: 0.5rem;">
+                    <span id="txtGastado" style="color: var(--danger-red);">0.00 €</span>
+                    <span style="font-size: 1rem; color: var(--text-secondary);">/ <span id="txtPresupuesto">0.00 €</span></span>
+                  </div>
+                  <div class="progress-bar-bg">
+                    <div id="barPresupuesto" class="progress-bar-fill" style="width: 0%; background-color: var(--primary-indigo); transition: all 0.3s ease;"></div>
+                  </div>
+                  <form id="formPresupuesto" class="quick-form" style="margin-top: 1rem; margin-bottom: 0;">
+                    <input type="number" id="inputPresupuesto" placeholder="Límite (€)..." step="0.01" required />
+                    <button type="submit" class="btn-añadir-rapido">Definir</button>
+                  </form>
+                </div>
+
+                <!-- registro rápido -->
                 <h3>Registro Rápido</h3>
                 <form id="quickGastoForm" class="quick-form-vertical">
                   <input type="text" id="quickGastoConcepto" placeholder="Concepto (ej. Café)" required />
@@ -134,7 +151,7 @@
 
       </main>
 
-      <!-- modales (van fuera del main, justo antes de cerrar el div app) -->
+      <!-- modales para tareas y gastos -->
       
       <!-- modal para tareas completo -->
       <dialog id="modalTarea" class="mi-modal">
@@ -185,7 +202,7 @@
           
           <div class="form-group">
             <label for="gastoConcepto">Concepto</label>
-            <input type="text" id="gastoConcepto" placeholder="Ej: Libro de JS" required />
+            <input type="text" id="gastoConcepto" placeholder="Ej: Curso de python" required />
           </div>
 
           <div class="form-row">

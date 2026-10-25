@@ -1,5 +1,5 @@
 export function initGastos() {
-  // 1. Capturamos los elementos (con cuidado de que existan)
+  // 1. Elementos del DOM (Formularios y Modales)
   const gastosForm = document.getElementById('gastosForm')
   const gastosList = document.getElementById('gastosList')
   const gastoConcepto = document.getElementById('gastoConcepto')
@@ -14,26 +14,60 @@ export function initGastos() {
   const btnHeaderGasto = document.getElementById('btnHeaderGasto')
   const btnCancelarGasto = document.getElementById('btnCancelarGasto')
 
-  // 2. Si no hay lista donde pintar, avisamos por consola y paramos para no romper la web
-  if (!gastosList) {
-    console.error('🚨 LifeOS: No se ha encontrado el <ul> con id="gastosList" en el HTML.')
-    return
-  }
+  // 2. Elementos del Presupuesto (US-09)
+  const formPresupuesto = document.getElementById('formPresupuesto')
+  const inputPresupuesto = document.getElementById('inputPresupuesto')
+  const txtGastado = document.getElementById('txtGastado')
+  const txtPresupuesto = document.getElementById('txtPresupuesto')
+  const barPresupuesto = document.getElementById('barPresupuesto')
 
-  // 3. Cargar gastos guardados
-  let gastos = []
-  try {
-    gastos = JSON.parse(localStorage.getItem('gastos')) || []
-  } catch (error) {
-    console.error('🚨 LifeOS: Error al leer los gastos del localStorage', error)
-  }
+  // Cargar datos guardados
+  let gastos = JSON.parse(localStorage.getItem('gastos')) || []
+  let presupuestoLimit = parseFloat(localStorage.getItem('presupuesto')) || 0
 
   const saveGastosToLocalStorage = () => {
     localStorage.setItem('gastos', JSON.stringify(gastos))
   }
 
-  // 4. Función segura para pintar los gastos
+  // 3. Lógica del Presupuesto
+  const renderPresupuesto = () => {
+    if (!txtGastado) return
+
+    // Sumar todos los gastos actuales
+    const totalGastado = gastos.reduce((acc, gasto) => acc + parseFloat(gasto.cantidad), 0)
+    
+    // Pintar textos
+    txtGastado.textContent = `${totalGastado.toFixed(2)} €`
+    txtPresupuesto.textContent = `${presupuestoLimit.toFixed(2)} €`
+
+    // Calcular porcentaje de la barra
+    let porcentaje = 0
+    if (presupuestoLimit > 0) {
+      porcentaje = (totalGastado / presupuestoLimit) * 100
+    }
+
+    // Que la barra no se salga del 100% visualmente
+    barPresupuesto.style.width = `${Math.min(porcentaje, 100)}%`
+
+    // Colores según lo que te acerques al límite
+    if (totalGastado > presupuestoLimit && presupuestoLimit > 0) {
+      // Te pasaste (Rojo)
+      barPresupuesto.style.backgroundColor = 'var(--danger-red)'
+      txtGastado.style.color = 'var(--danger-red)'
+    } else if (porcentaje >= 80) {
+      // Peligro, cerca del límite (Naranja)
+      barPresupuesto.style.backgroundColor = 'var(--warning-amber)'
+      txtGastado.style.color = 'var(--warning-amber)'
+    } else {
+      // Todo bien (Azul normal)
+      barPresupuesto.style.backgroundColor = 'var(--primary-indigo)'
+      txtGastado.style.color = 'var(--danger-red)' // mantenemos el texto del gasto en rojo suave como querías
+    }
+  }
+
+  // 4. Pintar Gastos (y actualizar presupuesto)
   const renderGastos = () => {
+    if (!gastosList) return
     gastosList.innerHTML = '' 
 
     gastos.forEach(gasto => {
@@ -63,7 +97,7 @@ export function initGastos() {
       deleteBtn.addEventListener('click', () => {
         gastos = gastos.filter(g => g.id !== gasto.id)
         saveGastosToLocalStorage()
-        renderGastos()
+        renderGastos() // Repinta gastos y presupuesto
       })
 
       controlesDiv.appendChild(cantidadSpan)
@@ -74,21 +108,31 @@ export function initGastos() {
       
       gastosList.appendChild(li)
     })
+
+    // Actualizamos el widget del presupuesto siempre que cambien los gastos
+    renderPresupuesto()
   }
 
-  // Pintamos los gastos la primera vez
   renderGastos()
 
-  // 5. ABRIR MODAL
-  if (btnHeaderGasto && modalGasto) {
-    btnHeaderGasto.addEventListener('click', () => {
-      modalGasto.showModal()
+  //definir presupuesto
+  if (formPresupuesto) {
+    formPresupuesto.addEventListener('submit', (event) => {
+      event.preventDefault()
+      const nuevoLimite = parseFloat(inputPresupuesto.value)
+      if (nuevoLimite >= 0) {
+        presupuestoLimit = nuevoLimite
+        localStorage.setItem('presupuesto', presupuestoLimit) // Guardamos el límite
+        renderPresupuesto() // Repintamos la barra
+        formPresupuesto.reset()
+      }
     })
-  } else {
-    console.warn('⚠️ LifeOS: Falta el botón btnHeaderGasto o el modalGasto en el HTML.')
   }
 
-  // 6. CERRAR MODAL
+  //modal gastos
+  if (btnHeaderGasto && modalGasto) {
+    btnHeaderGasto.addEventListener('click', () => modalGasto.showModal())
+  }
   if (btnCancelarGasto && modalGasto) {
     btnCancelarGasto.addEventListener('click', () => {
       modalGasto.close()
@@ -96,53 +140,37 @@ export function initGastos() {
     })
   }
 
-  // 7. EVENTO: FORMULARIO RÁPIDO
+  //form rapido
   if (quickGastoForm) {
     quickGastoForm.addEventListener('submit', (event) => {
       event.preventDefault()
-
-      if (!quickGastoConcepto || !quickGastoCantidad) {
-        console.error('🚨 LifeOS: Faltan los inputs del formulario rápido de gastos.')
-        return
-      }
-
       const nuevoGasto = {
         id: crypto.randomUUID(),
         concepto: quickGastoConcepto.value.trim(),
         cantidad: quickGastoCantidad.value,
         categoria: 'Otros' 
       }
-
       gastos.push(nuevoGasto)
       saveGastosToLocalStorage()
-      renderGastos()
-      
+      renderGastos() // Repinta gastos y presupuesto
       quickGastoForm.reset()
       quickGastoConcepto.focus()
     })
   }
 
-  // 8. EVENTO: MODAL COMPLETO
+  // modal completo
   if (gastosForm) {
     gastosForm.addEventListener('submit', (event) => {
       event.preventDefault()
-
-      if (!gastoConcepto || !gastoCantidad) {
-        console.error('🚨 LifeOS: Faltan los inputs del modal de gastos.')
-        return
-      }
-
       const nuevoGasto = {
         id: crypto.randomUUID(),
         concepto: gastoConcepto.value.trim(),
         cantidad: gastoCantidad.value,
         categoria: gastoCategory ? gastoCategory.value : 'Otros'
       }
-
       gastos.push(nuevoGasto)
       saveGastosToLocalStorage()
-      renderGastos()
-      
+      renderGastos() // Repinta gastos y presupuesto
       gastosForm.reset()
       if (modalGasto) modalGasto.close()
     })
