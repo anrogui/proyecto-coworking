@@ -2,6 +2,7 @@ import './style.css'
 import { initTareas } from './gestionTareas.js'
 import { initGastos } from './gestionGastos.js'
 import { initEventos } from './eventos.js'
+import { initResumen } from './resumen.js'
 
 //menú lateral
 const navItems = document.querySelectorAll('.nav-item')
@@ -27,3 +28,4 @@ navItems.forEach(item => {
 initTareas()
 initGastos()
 initEventos()
+initResumen()

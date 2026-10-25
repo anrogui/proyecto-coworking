@@ -1,7 +1,6 @@
 import { renderSelectCategorias, inicializarEventosCategorias, renderCategoriasWidget } from './categorias.js'
 
 export function initTareas() {
-  // elementos del modal completo
   const taskForm = document.getElementById('taskForm')
   const taskList = document.getElementById('taskList')
   const submitTaskBtn = document.getElementById('submitTask')
@@ -11,17 +10,14 @@ export function initTareas() {
   const priorityInput = document.getElementById('taskPriority')
   const dateInput = document.getElementById('taskDuedate')
 
-  // elementos del formulario rápido
   const quickTaskForm = document.getElementById('quickTaskForm')
   const quickTaskInput = document.getElementById('quickTaskInput')
   const quickTaskDuedate = document.getElementById('quickTaskDuedate')
 
-  // elementos del modal
   const modalTarea = document.getElementById('modalTarea')
   const btnHeaderTarea = document.getElementById('btnHeaderTarea')
   const btnCancelarTarea = document.getElementById('btnCancelarTarea')
 
-  // elementos de búsqueda y filtros
   const searchInput = document.getElementById('searchInput')
   const filterPriority = document.getElementById('filterPriority')
 
@@ -30,9 +26,27 @@ export function initTareas() {
   let tareas = JSON.parse(localStorage.getItem('tareas')) || []
   let idTareaEditando = null
 
+  // Progreso general de tareas (completadas vs total global)
+  const actualizarProgresoGlobal = (tareasArray) => {
+    const porcentajeEl = document.getElementById('taskProgressPercentage')
+    const barraEl = document.getElementById('taskProgressBar')
+    const textoEl = document.getElementById('taskProgressText')
+
+    if (!porcentajeEl || !barraEl || !textoEl) return
+
+    const total = tareasArray.length
+    const completadas = tareasArray.filter(t => t.completada).length
+    const porcentaje = total > 0 ? Math.round((completadas / total) * 100) : 0
+
+    porcentajeEl.textContent = `${porcentaje}%`
+    barraEl.style.width = `${porcentaje}%`
+    textoEl.textContent = `${completadas} de ${total} tareas completadas`
+  }
+
   const saveToLocalStorage = () => {
     localStorage.setItem('tareas', JSON.stringify(tareas))
     renderCategoriasWidget(tareas) 
+    actualizarProgresoGlobal(tareas)
   }
   
   const setMinDate = () => {
@@ -52,24 +66,21 @@ export function initTareas() {
     renderCategoriasWidget(tareas)
   })
 
-  // abrir modal
   if (btnHeaderTarea && modalTarea) {
     btnHeaderTarea.addEventListener('click', () => {
       modalTarea.showModal()
     })
   }
 
-  // cerrar modal y limpiar
   if (btnCancelarTarea && modalTarea) {
     btnCancelarTarea.addEventListener('click', () => {
       modalTarea.close()
       if (taskForm) taskForm.reset()
       idTareaEditando = null
-      submitTaskBtn.textContent = 'Guardar'
+      submitTaskBtn.textContent = 'Guardar Tarea'
     })
   }
   
-  // crear nodo individual
   const createTaskNode = (tarea) => {
     const li = document.createElement('li')
     li.dataset.id = tarea.id
@@ -114,12 +125,12 @@ export function initTareas() {
     deleteBtn.addEventListener('click', () => {
       if (idTareaEditando === tarea.id) {
         idTareaEditando = null
-        submitTaskBtn.textContent = 'Añadir tarea'
+        submitTaskBtn.textContent = 'Guardar Tarea'
         taskForm.reset()
       }
       tareas = tareas.filter(t => t.id !== tarea.id)
       saveToLocalStorage()
-      renderTareasList() // repintamos aplicando filtros
+      renderTareasList()
     })
 
     li.appendChild(checkbox)
@@ -130,7 +141,6 @@ export function initTareas() {
     return li
   }
 
-  // actualizar visualmente un nodo sin repintar toda la lista (para el checkbox)
   const updateTaskNode = (tarea) => {
     const li = taskList.querySelector(`[data-id="${tarea.id}"]`)
     if (!li) return
@@ -155,15 +165,12 @@ export function initTareas() {
     }
   }
 
-  // función principal para pintar la lista con filtros aplicados
   const renderTareasList = () => {
     taskList.innerHTML = ''
 
-    // capturamos los valores de los filtros
     const textoBusqueda = searchInput ? searchInput.value.toLowerCase() : ''
     const prioridadFiltro = filterPriority ? filterPriority.value : 'todas'
 
-    // filtramos el array original
     const tareasFiltradas = tareas.filter(tarea => {
       const coincideTexto = tarea.nombre.toLowerCase().includes(textoBusqueda) || 
                             (tarea.descripcion && tarea.descripcion.toLowerCase().includes(textoBusqueda))
@@ -172,7 +179,6 @@ export function initTareas() {
       return coincideTexto && coincidePrioridad
     })
 
-    // pintamos solo las filtradas
     tareasFiltradas.forEach(tarea => {
       taskList.appendChild(createTaskNode(tarea))
     })
@@ -180,7 +186,6 @@ export function initTareas() {
     renderCategoriasWidget(tareas)
   }
 
-  // eventos de los filtros 
   if (searchInput) {
     searchInput.addEventListener('input', renderTareasList)
   }
@@ -188,10 +193,9 @@ export function initTareas() {
     filterPriority.addEventListener('change', renderTareasList)
   }
 
-  // primera carga
   renderTareasList()
+  actualizarProgresoGlobal(tareas)
 
-  // evento submit del formulario rápido
   if (quickTaskForm) {
     quickTaskForm.addEventListener('submit', (event) => {
       event.preventDefault()
@@ -213,7 +217,6 @@ export function initTareas() {
     })
   }
 
-  // evento submit del modal completo
   if (taskForm) {
     taskForm.addEventListener('submit', (event) => {
       event.preventDefault()
@@ -232,7 +235,7 @@ export function initTareas() {
           saveToLocalStorage()
         }
         idTareaEditando = null
-        submitTaskBtn.textContent = 'Guardar'
+        submitTaskBtn.textContent = 'Guardar Tarea'
       } else {
         const nuevaTarea = {
           id: crypto.randomUUID(),
@@ -247,7 +250,7 @@ export function initTareas() {
         saveToLocalStorage()
       }
 
-      renderTareasList() // repinta aplicando los filtros que haya puestos
+      renderTareasList() 
       taskForm.reset()
       priorityInput.value = 'media'
       if (modalTarea) modalTarea.close()

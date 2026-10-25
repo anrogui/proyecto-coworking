@@ -12,7 +12,7 @@
   --text-secondary: #94a3b8;  
 }
 
-/* reseteo básico (corregido el asterisco) */
+/* reseteo básico */
 * {
   margin: 0;
   padding: 0;
@@ -150,7 +150,87 @@ body {
   padding: 2rem 3rem;
 }
 
-/* inputs globales oscuros para toda la app */
+/* Rejilla y tarjetas del Resumen (Dashboard) */
+.resumen-grid-top {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.resumen-grid-bottom {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1.5rem;
+}
+
+.resumen-card {
+  margin: 0 !important;
+}
+
+.resumen-card-title {
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  margin-bottom: 0.75rem;
+}
+
+.resumen-card-value {
+  font-size: 1.75rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+.resumen-card-sub {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.accent-green { color: var(--accent-emerald); }
+.accent-indigo { color: var(--primary-indigo); }
+.text-danger { color: var(--danger-red); }
+
+.resumen-entregas-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.resumen-empty-text {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.resumen-evento-item {
+  background-color: var(--bg-body);
+  padding: 0.85rem 1rem;
+  border-radius: 8px;
+  border-left: 4px solid var(--primary-indigo);
+}
+
+.resumen-evento-titulo {
+  font-size: 0.95rem;
+  display: block;
+  color: var(--text-primary);
+}
+
+.resumen-evento-detalles {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  display: block;
+  margin-top: 4px;
+}
+
+.nota-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.nota-card textarea {
+  resize: none;
+  flex-grow: 1;
+}
+
+/* inputs globales oscuros */
 input, select, textarea {
   background-color: var(--bg-body);
   border: 1px solid var(--surface-card);
@@ -301,7 +381,7 @@ textarea {
   color: white;
 }
 
-/* Sección de búsqueda de tareas */
+/* Búsqueda de tareas */
 .search-section {
   margin-top: 1.5rem;
   margin-bottom: 1rem;
@@ -325,7 +405,7 @@ textarea {
   width: 100%;
 }
 
-/* listas y tarjetas */
+/* listas y tarjetas de tareas */
 #taskList li,
 .gasto-item {
   background-color: var(--bg-body);
@@ -350,26 +430,17 @@ textarea {
   border-left: 5px solid var(--border-color, var(--primary-indigo));
 }
 
-#taskList li.priority-alta {
-  --border-color: var(--danger-red);
-}
+#taskList li.priority-alta { --border-color: var(--danger-red); }
+#taskList li.priority-media { --border-color: var(--warning-amber); }
+#taskList li.priority-baja { --border-color: var(--accent-emerald); }
 
-#taskList li.priority-media {
-  --border-color: var(--warning-amber);
-}
-
-#taskList li.priority-baja {
-  --border-color: var(--accent-emerald);
-}
-
-/* asegura que el checkbox no se deforme */
 #taskList li input[type="checkbox"] {
   width: auto;
   cursor: pointer;
   flex-shrink: 0;
 }
 
-/* widgets laterales */
+/* widgets laterales y categorías */
 .side-widget {
   background-color: var(--surface-main);
   padding: 1.5rem;
@@ -405,6 +476,7 @@ textarea {
   background-color: var(--primary-dark);
 }
 
+/* Estilos clave para las categorías del widget lateral */
 .category-item {
   display: flex;
   justify-content: space-between;
@@ -423,6 +495,21 @@ textarea {
   padding: 0.15rem 0.5rem;
   border-radius: 50%;
   font-weight: bold;
+}
+
+.btn-borrar-categoria {
+  background: transparent;
+  border: none;
+  color: var(--danger-red);
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1rem;
+  padding: 0 4px;
+  transition: transform 0.2s ease;
+}
+
+.btn-borrar-categoria:hover {
+  transform: scale(1.3);
 }
 
 .progress-percentage {
@@ -483,18 +570,46 @@ textarea {
   border-left: 5px solid var(--danger-red);
 }
 
-.gasto-controles {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
+.budget-widget {
+  margin-bottom: 2rem;
 }
 
-.gasto-cantidad {
-  color: var(--danger-red);
+.budget-display {
+  font-size: 1.5rem;
   font-weight: bold;
+  margin-bottom: 0.5rem;
 }
 
-/* modales */
+.budget-limit {
+  font-size: 1rem;
+  color: var(--text-secondary);
+}
+
+.budget-fill {
+  background-color: var(--primary-indigo);
+  transition: all 0.3s ease;
+}
+
+.budget-form {
+  margin-top: 1rem;
+  margin-bottom: 0;
+}
+
+/* eventos y modales */
+.eventos-ul {
+  list-style: none;
+  padding: 0;
+}
+
+.evento-form-margin {
+  margin-top: 1rem;
+}
+
+.btn-full-width {
+  margin-top: 1rem;
+  width: 100%;
+}
+
 .mi-modal {
   width: 90%;
   max-width: 450px;
@@ -516,7 +631,6 @@ textarea {
   font-size: 1.2rem;
 }
 
-/* estructura vertical formularios modal */
 .modal-form-vertical {
   display: flex;
   flex-direction: column;
@@ -541,7 +655,6 @@ textarea {
   gap: 1rem;
 }
 
-/* botones del modal */
 .modal-acciones {
   display: flex;
   justify-content: flex-end;
@@ -571,20 +684,4 @@ textarea {
 .btn-cancelar:hover {
   background-color: var(--surface-card);
   color: white;
-}
-
-/* Botón para borrar categorías */
-.btn-borrar-categoria {
-  background: transparent;
-  border: none;
-  color: var(--danger-red);
-  cursor: pointer;
-  font-weight: bold;
-  font-size: 1rem;
-  padding: 0 4px;
-  transition: transform 0.2s ease;
-}
-
-.btn-borrar-categoria:hover {
-  transform: scale(1.3);
 }
