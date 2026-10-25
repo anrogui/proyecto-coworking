@@ -1,6 +1,7 @@
 import './style.css'
 import { initTareas } from './gestionTareas.js'
 import { initGastos } from './gestionGastos.js'
+import { initEventos } from './eventos.js'
 
 //menú lateral
 const navItems = document.querySelectorAll('.nav-item')
@@ -25,3 +26,4 @@ navItems.forEach(item => {
 //inicializa las funciones de gestión de tareas y gastos
 initTareas()
 initGastos()
+initEventos()

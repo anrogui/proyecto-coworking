@@ -19,6 +19,7 @@
           <ul id="menuList">
             <li><a href="#view-tareas" class="nav-item active">Tareas</a></li>
             <li><a href="#view-gastos" class="nav-item">Gastos</a></li>
+            <li><a href="#view-eventos" class="nav-item">Eventos</a></li>
           </ul>
         </nav>
 
@@ -64,14 +65,17 @@
                   </form>
 
                   <!-- filtros de búsqueda -->
-                  <div class="filters-container">
-                    <input type="text" id="searchInput" placeholder="Buscar por nombre o descripción..." />
-                    <select id="filterPriority">
-                      <option value="todas">Todas las prioridades</option>
-                      <option value="alta">Alta</option>
-                      <option value="media">Media</option>
-                      <option value="baja">Baja</option>
-                    </select>
+                  <div class="search-section">
+                    <h3 class="search-title">BUSCAR TAREAS</h3>
+                    <div class="filters-container">
+                      <input type="text" id="searchInput" placeholder="Buscar por nombre o descripción..." />
+                      <select id="filterPriority">
+                        <option value="todas">Todas las prioridades</option>
+                        <option value="alta">Alta</option>
+                        <option value="media">Media</option>
+                        <option value="baja">Baja</option>
+                      </select>
+                    </div>
                   </div>
 
                   <!-- lista donde se pintan las tareas -->
@@ -118,7 +122,7 @@
                 <ul id="gastosList"></ul>
               </div>
 
-              <!-- columna derecha: presupuesto (US-09) y registro rápido -->
+              <!-- columna derecha: presupuesto y registro rápido -->
               <div class="gastos-registro">
                 
                 <!-- widget de presupuesto -->
@@ -149,6 +153,55 @@
           </div>
         </section>
 
+        <!-- gestión de eventos-->
+        <section id="view-eventos" class="view-section" style="display: none;">
+          <header class="view-header">
+            <h2>Planificación de Eventos</h2>
+          </header>
+          
+          <div class="view-content">
+            <div class="gastos-layout">
+              
+              <!-- columna izquierda: lista de eventos -->
+              <div class="gastos-historial">
+                <h3>Próximos Eventos</h3>
+                <ul id="eventosList" style="list-style: none; padding: 0;"></ul>
+              </div>
+
+              <!-- columna derecha: formulario directo -->
+              <div class="gastos-registro">
+                <h3>Nuevo Evento</h3>
+                <form id="eventoForm" class="modal-form-vertical" style="margin-top: 1rem;">
+                  
+                  <div class="form-group">
+                    <label for="eventoNombre">Nombre del Evento</label>
+                    <input type="text" id="eventoNombre" placeholder="Ej: Presentación de proyecto" required />
+                  </div>
+
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="eventoFecha">Fecha</label>
+                      <input type="date" id="eventoFecha" required />
+                    </div>
+                    <div class="form-group">
+                      <label for="eventoHora">Hora</label>
+                      <input type="time" id="eventoHora" />
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="eventoUbicacion">Notas</label>
+                    <input type="text" id="eventoNotas" placeholder="Introduce tus notas aquí..." />
+                  </div>
+                  
+                  <button type="submit" class="btn-guardar" style="margin-top: 1rem; width: 100%;">Guardar Evento</button>
+                </form>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
       </main>
 
       <!-- modales para tareas y gastos -->
@@ -164,8 +217,8 @@
           </div>
 
           <div class="form-group">
-            <label for="taskDescription">Detalles / Notas</label>
-            <textarea id="taskDescription" placeholder="Añade más detalles aquí..." rows="3"></textarea>
+            <label for="taskDescription">Notas</label>
+            <textarea id="taskDescription" placeholder="Añade tus notas aquí..." rows="3"></textarea>
           </div>
 
           <div class="form-row">
@@ -202,7 +255,7 @@
           
           <div class="form-group">
             <label for="gastoConcepto">Concepto</label>
-            <input type="text" id="gastoConcepto" placeholder="Ej: Curso de python" required />
+            <input type="text" id="gastoConcepto" placeholder="Ej: Libro de JS" required />
           </div>
 
           <div class="form-row">

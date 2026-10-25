@@ -21,6 +21,12 @@ export function initTareas() {
   const btnHeaderTarea = document.getElementById('btnHeaderTarea')
   const btnCancelarTarea = document.getElementById('btnCancelarTarea')
 
+  // elementos de búsqueda y filtros
+  const searchInput = document.getElementById('searchInput')
+  const filterPriority = document.getElementById('filterPriority')
+
+  if (!taskList) return
+
   let tareas = JSON.parse(localStorage.getItem('tareas')) || []
   let idTareaEditando = null
 
@@ -36,8 +42,8 @@ export function initTareas() {
     const day = String(hoy.getDate()).padStart(2, '0')
     const minDate = `${year}-${month}-${day}`
     
-    dateInput.min = minDate
-    if(quickTaskDuedate) quickTaskDuedate.min = minDate
+    if (dateInput) dateInput.min = minDate
+    if (quickTaskDuedate) quickTaskDuedate.min = minDate
   }
   setMinDate()
 
@@ -47,18 +53,23 @@ export function initTareas() {
   })
 
   // abrir modal
-  btnHeaderTarea.addEventListener('click', () => {
-    modalTarea.showModal()
-  })
+  if (btnHeaderTarea && modalTarea) {
+    btnHeaderTarea.addEventListener('click', () => {
+      modalTarea.showModal()
+    })
+  }
 
   // cerrar modal y limpiar
-  btnCancelarTarea.addEventListener('click', () => {
-    modalTarea.close()
-    taskForm.reset()
-    idTareaEditando = null
-    submitTaskBtn.textContent = 'Guardar'
-  })
+  if (btnCancelarTarea && modalTarea) {
+    btnCancelarTarea.addEventListener('click', () => {
+      modalTarea.close()
+      if (taskForm) taskForm.reset()
+      idTareaEditando = null
+      submitTaskBtn.textContent = 'Guardar'
+    })
+  }
   
+  // crear nodo individual
   const createTaskNode = (tarea) => {
     const li = document.createElement('li')
     li.dataset.id = tarea.id
@@ -75,7 +86,7 @@ export function initTareas() {
 
     const infoText = document.createElement('span')
     infoText.className = 'task-info'
-    infoText.textContent = `${tarea.nombre} - ${tarea.descripcion} [${tarea.categoria || 'Otros'}] [${tarea.prioridad.toUpperCase()}] - Finaliza: ${tarea.fechaFin}`
+    infoText.textContent = `${tarea.nombre} - ${tarea.descripcion || ''} [${tarea.categoria || 'Otros'}] [${tarea.prioridad.toUpperCase()}] - Finaliza: ${tarea.fechaFin}`
     if (tarea.completada) {
       infoText.style.textDecoration = 'line-through'
       infoText.style.opacity = '0.6'
@@ -94,7 +105,7 @@ export function initTareas() {
 
       idTareaEditando = tarea.id
       submitTaskBtn.textContent = 'Guardar cambios'
-      modalTarea.showModal() // abrimos el modal al editar
+      modalTarea.showModal()
     })
 
     const deleteBtn = document.createElement('button')
@@ -107,8 +118,8 @@ export function initTareas() {
         taskForm.reset()
       }
       tareas = tareas.filter(t => t.id !== tarea.id)
-      li.remove()
       saveToLocalStorage()
+      renderTareasList() // repintamos aplicando filtros
     })
 
     li.appendChild(checkbox)
@@ -119,6 +130,7 @@ export function initTareas() {
     return li
   }
 
+  // actualizar visualmente un nodo sin repintar toda la lista (para el checkbox)
   const updateTaskNode = (tarea) => {
     const li = taskList.querySelector(`[data-id="${tarea.id}"]`)
     if (!li) return
@@ -127,7 +139,7 @@ export function initTareas() {
 
     const infoText = li.querySelector('.task-info')
     if (infoText) {
-      infoText.textContent = `${tarea.nombre} - ${tarea.descripcion} [${tarea.categoria || 'Otros'}] [${tarea.prioridad.toUpperCase()}] - Finaliza: ${tarea.fechaFin}`
+      infoText.textContent = `${tarea.nombre} - ${tarea.descripcion || ''} [${tarea.categoria || 'Otros'}] [${tarea.prioridad.toUpperCase()}] - Finaliza: ${tarea.fechaFin}`
       if (tarea.completada) {
         infoText.style.textDecoration = 'line-through'
         infoText.style.opacity = '0.6'
@@ -143,14 +155,41 @@ export function initTareas() {
     }
   }
 
-  const loadInitialTasks = () => {
-    tareas.forEach(tarea => {
-      const liNode = createTaskNode(tarea)
-      taskList.appendChild(liNode)
+  // función principal para pintar la lista con filtros aplicados
+  const renderTareasList = () => {
+    taskList.innerHTML = ''
+
+    // capturamos los valores de los filtros
+    const textoBusqueda = searchInput ? searchInput.value.toLowerCase() : ''
+    const prioridadFiltro = filterPriority ? filterPriority.value : 'todas'
+
+    // filtramos el array original
+    const tareasFiltradas = tareas.filter(tarea => {
+      const coincideTexto = tarea.nombre.toLowerCase().includes(textoBusqueda) || 
+                            (tarea.descripcion && tarea.descripcion.toLowerCase().includes(textoBusqueda))
+      const coincidePrioridad = prioridadFiltro === 'todas' || tarea.prioridad === prioridadFiltro
+      
+      return coincideTexto && coincidePrioridad
     })
-    renderCategoriasWidget(tareas) 
+
+    // pintamos solo las filtradas
+    tareasFiltradas.forEach(tarea => {
+      taskList.appendChild(createTaskNode(tarea))
+    })
+
+    renderCategoriasWidget(tareas)
   }
-  loadInitialTasks()
+
+  // eventos de los filtros 
+  if (searchInput) {
+    searchInput.addEventListener('input', renderTareasList)
+  }
+  if (filterPriority) {
+    filterPriority.addEventListener('change', renderTareasList)
+  }
+
+  // primera carga
+  renderTareasList()
 
   // evento submit del formulario rápido
   if (quickTaskForm) {
@@ -160,60 +199,58 @@ export function initTareas() {
       const nuevaTarea = {
         id: crypto.randomUUID(),
         nombre: quickTaskInput.value.trim(),
-        descripcion: '', // vacío por defecto
-        categoria: 'Otros', // por defecto
-        prioridad: 'media', // por defecto
+        descripcion: '', 
+        categoria: 'Otros',
+        prioridad: 'media', 
         fechaFin: quickTaskDuedate.value,
         completada: false
       }
 
       tareas.push(nuevaTarea)
-      const liNode = createTaskNode(nuevaTarea)
-      taskList.appendChild(liNode)
       saveToLocalStorage()
+      renderTareasList()
       quickTaskForm.reset()
     })
   }
 
   // evento submit del modal completo
-  taskForm.addEventListener('submit', (event) => {
-    event.preventDefault()
+  if (taskForm) {
+    taskForm.addEventListener('submit', (event) => {
+      event.preventDefault()
 
-    const nombre = nameInput.value.trim()
-    
-    if (idTareaEditando !== null) {
-      const tareaExistente = tareas.find(t => t.id === idTareaEditando)
-      if (tareaExistente) {
-        tareaExistente.nombre = nombre
-        tareaExistente.descripcion = descInput.value.trim()
-        tareaExistente.categoria = categoryInput.value 
-        tareaExistente.prioridad = priorityInput.value
-        tareaExistente.fechaFin = dateInput.value
+      const nombre = nameInput.value.trim()
+      
+      if (idTareaEditando !== null) {
+        const tareaExistente = tareas.find(t => t.id === idTareaEditando)
+        if (tareaExistente) {
+          tareaExistente.nombre = nombre
+          tareaExistente.descripcion = descInput.value.trim()
+          tareaExistente.categoria = categoryInput.value 
+          tareaExistente.prioridad = priorityInput.value
+          tareaExistente.fechaFin = dateInput.value
 
-        updateTaskNode(tareaExistente)
+          saveToLocalStorage()
+        }
+        idTareaEditando = null
+        submitTaskBtn.textContent = 'Guardar'
+      } else {
+        const nuevaTarea = {
+          id: crypto.randomUUID(),
+          nombre: nombre,
+          descripcion: descInput.value.trim(),
+          categoria: categoryInput.value,
+          prioridad: priorityInput.value,
+          fechaFin: dateInput.value,
+          completada: false
+        }
+        tareas.push(nuevaTarea)
         saveToLocalStorage()
       }
-      idTareaEditando = null
-      submitTaskBtn.textContent = 'Guardar'
-    } else {
-      const nuevaTarea = {
-        id: crypto.randomUUID(),
-        nombre: nombre,
-        descripcion: descInput.value.trim(),
-        categoria: categoryInput.value,
-        prioridad: priorityInput.value,
-        fechaFin: dateInput.value,
-        completada: false
-      }
 
-      tareas.push(nuevaTarea)
-      const liNode = createTaskNode(nuevaTarea)
-      taskList.appendChild(liNode)
-      saveToLocalStorage()
-    }
-
-    taskForm.reset()
-    priorityInput.value = 'media'
-    modalTarea.close()
-  })
+      renderTareasList() // repinta aplicando los filtros que haya puestos
+      taskForm.reset()
+      priorityInput.value = 'media'
+      if (modalTarea) modalTarea.close()
+    })
+  }
 }
